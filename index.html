@@ -231,6 +231,7 @@ nav .dot.show{display:block}
 
 @media(min-width:620px){.favs{grid-template-columns:repeat(3,1fr)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+.wx-nc{position:relative;display:inline-block}.wx-nc i{position:absolute;font-style:normal;font-size:.62em;right:-.35em;bottom:-.15em}
 </style>
 </head>
 <body>
@@ -628,13 +629,13 @@ function renderGauge(){
 function renderMiniWx(){
   const w=read('dms_wxmini',null);
   if(!w){$('pWxT').textContent='--°';$('pWxTxt').textContent='הקש לתחזית';return}
-  $('pWxIco').textContent=wxIcon(w.code);$('pWxT').textContent=w.temp+'°';$('pWxTxt').textContent=w.rain>=40?`☂ ${w.rain}% גשם`:wxText(w.code);
+  $('pWxIco').innerHTML=wxIcon(w.code,w.day);$('pWxT').textContent=w.temp+'°';$('pWxTxt').textContent=w.rain>=40?`☂ ${w.rain}% גשם`:wxText(w.code);
 }
 async function miniWeather(){
   const w=read('dms_wxmini',null),pos=read('dms_lastpos',null);
-  if(!pos||(w&&Date.now()-w.t<20*6e4))return renderMiniWx();
-  try{const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${pos.lat}&longitude=${pos.lon}&current=temperature_2m,weather_code&daily=precipitation_probability_max&forecast_days=1&timezone=auto`,{cache:'no-store'});
-    if(!r.ok)return;const d=await r.json();write('dms_wxmini',{t:Date.now(),temp:Math.round(d.current.temperature_2m),code:d.current.weather_code,rain:d.daily.precipitation_probability_max[0]??0});renderMiniWx()}catch{}
+  if(!pos||(w&&w.day!==undefined&&Date.now()-w.t<20*6e4))return renderMiniWx();
+  try{const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${pos.lat}&longitude=${pos.lon}&current=temperature_2m,weather_code,is_day&daily=precipitation_probability_max&forecast_days=1&timezone=auto`,{cache:'no-store'});
+    if(!r.ok)return;const d=await r.json();write('dms_wxmini',{t:Date.now(),temp:Math.round(d.current.temperature_2m),code:d.current.weather_code,day:d.current.is_day,rain:d.daily.precipitation_probability_max[0]??0});renderMiniWx()}catch{}
 }
 
 /* ================= זמני נסיעה ליעדים קבועים ================= */
@@ -988,20 +989,20 @@ async function loadWeather(){
   setStatus('wxStatus','מביא תחזית...');
   try{
     const p=await getPosition(),lat=p.coords.latitude.toFixed(3),lon=p.coords.longitude.toFixed(3);
-    const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m&hourly=temperature_2m,weather_code,precipitation_probability&daily=precipitation_probability_max,temperature_2m_max,temperature_2m_min&forecast_days=2&timezone=auto`,{cache:'no-store'});
+    const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m,is_day&hourly=temperature_2m,weather_code,precipitation_probability,is_day&daily=precipitation_probability_max,temperature_2m_max,temperature_2m_min&forecast_days=2&timezone=auto`,{cache:'no-store'});
     if(!r.ok)throw new Error('שירות מזג האוויר לא זמין כרגע');
     const d=await r.json(),c=d.current,ni=Math.max(0,d.hourly.time.findIndex(t=>t>=c.time.slice(0,13)+':00'));
-    const hrs=d.hourly.time.slice(ni+1,ni+9).map((t,k)=>{const i=ni+1+k;return`<div><b>${t.slice(11,16)}</b><span>${wxIcon(d.hourly.weather_code[i])}</span>${Math.round(d.hourly.temperature_2m[i])}°<br>☂ ${d.hourly.precipitation_probability[i]??0}%</div>`}).join('');
-    $('wxResult').innerHTML=`<div class="wx-now"><div class="wx-ico">${wxIcon(c.weather_code)}</div><div><div class="wx-temp">${Math.round(c.temperature_2m)}°</div><div class="wx-desc">${wxText(c.weather_code)}</div></div></div>
+    const hrs=d.hourly.time.slice(ni+1,ni+9).map((t,k)=>{const i=ni+1+k;return`<div><b>${t.slice(11,16)}</b><span>${wxIcon(d.hourly.weather_code[i],d.hourly.is_day[i])}</span>${Math.round(d.hourly.temperature_2m[i])}°<br>☂ ${d.hourly.precipitation_probability[i]??0}%</div>`}).join('');
+    $('wxResult').innerHTML=`<div class="wx-now"><div class="wx-ico">${wxIcon(c.weather_code,c.is_day)}</div><div><div class="wx-temp">${Math.round(c.temperature_2m)}°</div><div class="wx-desc">${wxText(c.weather_code)}</div></div></div>
       <div class="stats" style="margin-top:14px"><div><b>${Math.round(c.apparent_temperature)}°</b>מרגיש כמו</div><div><b>${Math.round(c.wind_speed_10m)}</b>רוח קמ״ש</div><div><b>${d.daily.precipitation_probability_max[0]??0}%</b>גשם היום</div></div>
       <div class="stats" style="margin-top:8px"><div><b>${Math.round(d.daily.temperature_2m_max[0])}°</b>מקסימום</div><div><b>${Math.round(d.daily.temperature_2m_min[0])}°</b>מינימום</div><div><b>${c.relative_humidity_2m}%</b>לחות</div></div>
       <div class="hours">${hrs}</div>`;
-    write('dms_wxmini',{t:Date.now(),temp:Math.round(c.temperature_2m),code:c.weather_code,rain:d.daily.precipitation_probability_max[0]??0});renderMiniWx();
+    write('dms_wxmini',{t:Date.now(),temp:Math.round(c.temperature_2m),code:c.weather_code,day:c.is_day,rain:d.daily.precipitation_probability_max[0]??0});renderMiniWx();
     wxLoaded=true;setStatus('wxStatus',`עודכן ב-${hm(new Date())} · מקור: Open-Meteo`);
   }catch(e){setStatus('wxStatus',geoError(e),true)}
 }
 function wxText(c){if(c===0)return'בהיר';if(c<=2)return'מעונן חלקית';if(c===3)return'מעונן';if(c<=48)return'ערפל';if(c<=57)return'טפטוף';if(c<=67)return'גשם';if(c<=77)return'שלג';if(c<=82)return'ממטרים';if(c<=86)return'שלג';return'סופות רעמים'}
-function wxIcon(c){if(c===0)return'☀️';if(c<=2)return'🌤️';if(c===3)return'☁️';if(c<=48)return'🌫️';if(c<=67)return'🌧️';if(c<=77)return'❄️';if(c<=82)return'🌦️';if(c<=86)return'❄️';return'⛈️'}
+function wxIcon(c,day=1){const n=day===0;if(c===0)return n?'🌙':'☀️';if(c<=2)return n?'<span class="wx-nc">🌙<i>☁️</i></span>':'🌤️';if(n&&c>=80&&c<=82)return'🌧️';if(c===3)return'☁️';if(c<=48)return'🌫️';if(c<=67)return'🌧️';if(c<=77)return'❄️';if(c<=82)return'🌦️';if(c<=86)return'❄️';return'⛈️'}
 
 /* ================= עצירות ================= */
 const OVERPASS=['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter'];
