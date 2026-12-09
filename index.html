@@ -483,6 +483,8 @@ nav .dot.show{display:block}
       <button id="awakeOn" onclick="setAwake(true)">תמיד דלוק</button>
       <button id="awakeOff" onclick="setAwake(false)">כרגיל</button>
     </div>
+    <div class="status" id="awakeState"></div>
+    <p class="muted" style="font-size:13px;margin:6px 0 0;line-height:1.5">אם המסך עדיין נכבה: בדוק ש<b>מצב חיסכון בסוללה</b> כבוי (סוללה צהובה) — הוא חוסם את זה באייפון.</p>
   </div>
 
   <div class="card">
@@ -505,7 +507,7 @@ nav .dot.show{display:block}
     </div>
     <div class="status" id="bkStatus"></div>
   </div>
-  <p class="muted" style="text-align:center;font-size:13px">הדרך שלי · גרסה 9 · קוקפיט</p>
+  <p class="muted" style="text-align:center;font-size:13px">הדרך שלי · גרסה 10 · קוקפיט</p>
 </section>
 </div>
 
@@ -947,7 +949,7 @@ function exportTrips(){
 }
 function download(content,name,type){const b=new Blob([content],{type}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}
 /* ===== מסך דלוק: לא נותן לטלפון לכבות את המסך כל עוד האפליקציה פתוחה ===== */
-let awakePref=read('dms_awake',true),awakeVid=null;
+let awakePref=read('dms_awake',true),awakeVid=null,awakeErr='';
 function wantAwake(){return awakePref||$('drive').classList.contains('on')||!!activeTrip()}
 function awakeVideo(){if(!awakeVid){awakeVid=document.createElement('video');awakeVid.setAttribute('playsinline','');awakeVid.setAttribute('muted','');awakeVid.muted=true;awakeVid.loop=true;
   awakeVid.setAttribute('aria-hidden','true');awakeVid.style.cssText='position:fixed;width:1px;height:1px;opacity:0.01;pointer-events:none;bottom:0;left:0';
@@ -956,8 +958,8 @@ async function keepAwake(){
   const on=wantAwake()&&document.visibilityState==='visible';
   try{
     if(on){
-      if('wakeLock'in navigator&&!wakeLock){wakeLock=await navigator.wakeLock.request('screen');wakeLock.addEventListener?.('release',()=>{wakeLock=null;if(wantAwake()&&document.visibilityState==='visible')setTimeout(keepAwake,500)})}
-      const v=awakeVideo();if(v.paused)v.play().catch(()=>{});   /* גיבוי לאייפון: וידאו שקוף בלולאה */
+      if('wakeLock'in navigator&&!wakeLock){wakeLock=await navigator.wakeLock.request('screen').catch(e=>{awakeErr=e.name||'שגיאה';return null});if(wakeLock)awakeErr='';if(wakeLock)wakeLock.addEventListener?.('release',()=>{wakeLock=null;if(wantAwake()&&document.visibilityState==='visible')setTimeout(keepAwake,500)})}
+      const v=awakeVideo();if(v.paused)v.play().then(renderAwake).catch(e=>{awakeErr=awakeErr||('וידאו: '+(e.name||''));renderAwake()});   /* גיבוי לאייפון: וידאו שקוף בלולאה */
     }else{
       if(wakeLock){await wakeLock.release();wakeLock=null}
       if(awakeVid&&!awakeVid.paused)awakeVid.pause();
@@ -966,7 +968,10 @@ async function keepAwake(){
   renderAwake();
 }
 function setAwake(on){awakePref=on;write('dms_awake',on);renderAwake();keepAwake();toast(on?'המסך יישאר דלוק כל עוד האפליקציה פתוחה':'המסך יכבה כרגיל')}
-function renderAwake(){const a=$('awakeOn'),b=$('awakeOff');if(!a)return;a.classList.toggle('on',awakePref);b.classList.toggle('on',!awakePref)}
+function renderAwake(){const a=$('awakeOn'),b=$('awakeOff');if(!a)return;a.classList.toggle('on',awakePref);b.classList.toggle('on',!awakePref);const st=$('awakeState');if(!st)return;
+  const vOn=awakeVid&&!awakeVid.paused;
+  st.textContent=!awakePref?'כבוי':(wakeLock?'✓ פעיל (נעילת מסך)':vOn?'✓ פעיל (גיבוי)':'✗ לא פעיל עדיין — גע במסך'+(awakeErr?' · '+awakeErr:'')+(('wakeLock'in navigator)?'':' · אין תמיכה'));
+  st.classList.toggle('err',awakePref&&!wakeLock&&!vOn)}
 /* אייפון מאפשר להפעיל רק אחרי נגיעה — לכן מנסים שוב בכל נגיעה */
 ['touchend','click'].forEach(ev=>document.addEventListener(ev,()=>{if(wantAwake()&&(!wakeLock||!awakeVid||awakeVid.paused))keepAwake()},{passive:true}));
 
