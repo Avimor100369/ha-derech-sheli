@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="he" dir="rtl">
+<html lang="he" dir="rtl" data-theme="dark">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta name="theme-color" content="#09111f">
+<meta name="theme-color" content="#0b0f17" id="metaTheme">
 <meta name="description" content="הדרך שלי — העוזר האישי שלך לנהיגה">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="mobile-web-app-capable" content="yes">
@@ -14,137 +14,172 @@
 <link rel="apple-touch-icon" href="./icon-180.png">
 <title>הדרך שלי | העוזר האישי לנהיגה</title>
 <style>
-:root{
-  --bg:#09111f;--surface:#111d2e;--surface2:#18283d;--ink:#f4f7fc;--muted:#a9b9cc;--line:#2b4059;
-  --mint:#7ce0c0;--mint2:#5cc8b4;--blue:#83b8ff;--gold:#f4cc82;--danger:#ff8d96;--shadow:0 18px 45px #0006;
-  --r:20px;--tap:56px
-}
+/* ===== ערכות עיצוב ===== */
+:root{--tap:56px;--r:20px}
+[data-theme=dark]{--bg:#0b0f17;--glow:#173a4a;--card:#141a26;--card2:#1a2232;--ink:#eef2f8;--muted:#9aa6b8;--line:#263043;
+  --accent:#2ee6b0;--accentInk:#04221a;--field:#0e131d;--item:#10151f;--nav:#0b0f17ee;--soft:#ffffff0d;--meta:#0b0f17}
+[data-theme=car]{--bg:#000;--glow:#000;--card:#0e0e0e;--card2:#161616;--ink:#fff;--muted:#bdbdbd;--line:#2c2c2c;
+  --accent:#ffc93c;--accentInk:#111;--field:#070707;--item:#0b0b0b;--nav:#000000f2;--soft:#ffffff10;--meta:#000000}
+[data-theme=light]{--bg:#eef1f5;--glow:#dce9f7;--card:#ffffff;--card2:#f4f6f9;--ink:#0f1722;--muted:#5b6878;--line:#d9e0e8;
+  --accent:#0a7cff;--accentInk:#fff;--field:#f7f9fb;--item:#f6f8fa;--nav:#ffffffee;--soft:#0000000a;--meta:#eef1f5}
 *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
-html{scroll-behavior:smooth}
-body{margin:0;background:radial-gradient(ellipse at 85% -10%,#1e4260 0,transparent 38%),var(--bg);color:var(--ink);
-  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-size:16px;min-height:100vh;min-height:100dvh}
+body{margin:0;background:radial-gradient(ellipse at 85% -10%,var(--glow) 0,transparent 40%),var(--bg);color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif;font-size:16px;min-height:100vh;min-height:100dvh;transition:background .3s,color .3s}
 button,input,textarea,select{font:inherit;color:inherit}
 button{cursor:pointer}
-:focus-visible{outline:3px solid var(--mint);outline-offset:3px}
-.app{max-width:720px;margin:auto;padding:calc(env(safe-area-inset-top) + 10px) 16px calc(110px + env(safe-area-inset-bottom))}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.app{max-width:720px;margin:auto;padding:calc(env(safe-area-inset-top) + 10px) 16px calc(112px + env(safe-area-inset-bottom))}
 
-/* כותרת */
-header{display:flex;align-items:center;justify-content:space-between;padding:12px 2px 16px}
-.brand{display:flex;gap:12px;align-items:center}
-.logo{width:48px;height:48px;border-radius:15px;background:linear-gradient(145deg,#8ce8ca,#398e9d);display:grid;place-items:center;box-shadow:0 8px 24px #4fc8aa33}
-.logo svg{width:28px;height:28px}
-.brand h1{font-size:24px;margin:0;letter-spacing:-.5px}
-.brand p{margin:2px 0 0;color:var(--muted);font-size:14px}
+header{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 2px 14px}
+.brand{display:flex;gap:11px;align-items:center;min-width:0}
+.logo{width:46px;height:46px;flex-shrink:0;border-radius:14px;background:linear-gradient(145deg,#8ce8ca,#398e9d);display:grid;place-items:center}
+.logo svg{width:27px;height:27px}
+.brand h1{font-size:23px;margin:0;letter-spacing:-.5px}
+.brand p{margin:1px 0 0;color:var(--muted);font-size:14px}
+.hdr-r{display:flex;align-items:center;gap:10px}
 .clock{text-align:left;line-height:1.15}
-.clock b{display:block;font-size:26px;font-variant-numeric:tabular-nums}
+.clock b{display:block;font-size:25px;font-variant-numeric:tabular-nums}
 .clock span{font-size:13px;color:var(--muted)}
+.drive-btn{width:52px;height:52px;border-radius:16px;border:1px solid var(--line);background:var(--card);display:grid;place-items:center}
+.drive-btn svg{width:26px;height:26px;color:var(--accent)}
 
-/* מסכים */
-.view{display:none;animation:fade .18s ease}
-.view.on{display:block}
+.view{display:none;animation:fade .18s ease}.view.on{display:block}
 @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
-h2.title{font-size:24px;margin:6px 2px 14px}
+h2.title{font-size:25px;margin:6px 2px 14px}
 
-/* כרטיסים וכפתורים */
-.card{border:1px solid var(--line);border-radius:var(--r);padding:16px;background:linear-gradient(145deg,#142237,#101a29);margin-bottom:14px}
+.card{border:1px solid var(--line);border-radius:var(--r);padding:16px;background:var(--card);margin-bottom:14px}
 .card h3{font-size:19px;margin:0 0 10px;display:flex;align-items:center;justify-content:space-between;gap:8px}
-.card p.sub{font-size:15px;color:var(--muted);line-height:1.55;margin:-4px 0 12px}
-.btn{min-height:var(--tap);border:1px solid var(--line);background:var(--surface2);border-radius:16px;padding:12px 18px;font-weight:700;font-size:17px;display:inline-flex;align-items:center;justify-content:center;gap:8px}
-.btn.primary{background:linear-gradient(135deg,#8be7c8,#5cc8b4);border:0;color:#062520}
+.sub{font-size:15px;color:var(--muted);line-height:1.55;margin:-4px 0 12px}
+.btn{min-height:var(--tap);border:1px solid var(--line);background:var(--card2);border-radius:16px;padding:12px 18px;font-weight:700;font-size:17px;display:inline-flex;align-items:center;justify-content:center;gap:8px;text-decoration:none;color:var(--ink)}
+.btn.primary{background:var(--accent);border-color:transparent;color:var(--accentInk)}
 .btn.ghost{background:transparent}
+.btn.danger{color:#ff6b78}
 .btn.full{width:100%}
 .btn.sm{min-height:46px;padding:8px 14px;font-size:15px;border-radius:13px}
 .btn.icon{min-width:46px;padding:0}
-.btn:active{transform:scale(.98)}
-input,textarea,select{width:100%;min-height:var(--tap);border:1px solid var(--line);background:#0b1625;padding:13px 15px;border-radius:15px;margin:0 0 10px;font-size:17px}
+.btn svg{width:20px;height:20px;flex-shrink:0}
+.btn:active,.tile:active,.fav:active,.dbtn:active{transform:scale(.97)}
+input,textarea,select{width:100%;min-height:var(--tap);border:1px solid var(--line);background:var(--field);padding:13px 15px;border-radius:15px;margin:0 0 10px;font-size:17px}
 textarea{min-height:92px;resize:vertical}
-input::placeholder,textarea::placeholder{color:#7c8ea5}
-.row{display:flex;gap:10px;align-items:stretch}
-.row>*{min-width:0}
-.row input,.row select{flex:1;margin:0}
-.stack{display:grid;gap:10px}
-.seg{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#0b1625;border:1px solid var(--line);border-radius:16px;padding:5px;margin-bottom:12px}
-.seg button{min-height:46px;border:0;border-radius:12px;background:transparent;color:var(--muted);font-weight:700;font-size:16px}
-.seg button.on{background:var(--surface2);color:var(--ink);box-shadow:inset 0 0 0 1px #3d5874}
-.status{font-size:15px;color:var(--mint);min-height:22px;margin-top:8px;line-height:1.5}
-.status.err{color:var(--danger)}
+input::placeholder,textarea::placeholder{color:var(--muted);opacity:.75}
+label.lb{display:block;font-size:14px;color:var(--muted);margin:2px 2px 5px}
+.row{display:flex;gap:10px;align-items:stretch}.row>*{min-width:0}.row input,.row select{flex:1;margin:0}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.seg{display:grid;grid-auto-flow:column;grid-auto-columns:1fr;gap:5px;background:var(--field);border:1px solid var(--line);border-radius:16px;padding:5px;margin-bottom:12px}
+.seg button{min-height:46px;border:0;border-radius:12px;background:transparent;color:var(--muted);font-weight:700;font-size:15px;padding:0 6px}
+.seg button.on{background:var(--card2);color:var(--ink);box-shadow:inset 0 0 0 1px var(--line)}
+.status{font-size:15px;color:var(--accent);min-height:22px;margin-top:8px;line-height:1.5}
+[data-theme=light] .status{color:#0a6b4f}
+.status.err{color:#ff6b78}
 .muted{color:var(--muted)}
+.empty{border:1px dashed var(--line);border-radius:16px;padding:14px;color:var(--muted);font-size:15px;line-height:1.5;text-align:center}
+.hidden{display:none!important}
 
-/* יעדים קבועים */
-.favs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:12px}
-.fav{position:relative;min-height:76px;border:1px solid #31506b;border-radius:18px;background:linear-gradient(150deg,#173149,#122236);padding:12px 14px;text-align:right;display:flex;flex-direction:column;justify-content:center;gap:3px}
-.fav b{font-size:18px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* באנרים */
+.banner{display:flex;gap:12px;align-items:center;border:1px solid;border-radius:18px;padding:13px 15px;margin-bottom:12px;font-size:16px;line-height:1.45;text-align:right;width:100%}
+.banner svg{width:26px;height:26px;flex-shrink:0}
+.banner.warn{border-color:#c79a3e80;background:#f4cc8222;color:inherit}
+.banner.go{border-color:#2ee6b080;background:#2ee6b01f;color:inherit}
+.banner .grow{flex:1}
+
+/* יעדים */
+.favs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.fav{position:relative;min-height:80px;border:1px solid var(--line);border-radius:18px;background:var(--card2);padding:12px 12px 12px 48px;text-align:right;display:flex;flex-direction:column;justify-content:center;gap:3px}
+.fav b{font-size:17px;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .fav small{font-size:13px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.fav .del{position:absolute;top:6px;left:6px;width:30px;height:30px;border-radius:50%;border:0;background:#ffffff12;color:var(--muted);font-size:14px;display:none}
-.editing .fav .del{display:block}
-.empty{border:1px dashed #36516a;border-radius:16px;padding:14px;color:var(--muted);font-size:15px;line-height:1.5;text-align:center}
+.fav .more{position:absolute;top:50%;left:5px;transform:translateY(-50%);width:38px;height:44px;border-radius:12px;border:0;background:var(--soft);color:var(--muted);font-size:20px;line-height:1}
+.fav .star{color:var(--accent)}
 
-/* אריחי כלים */
-.tiles{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-.tile{min-height:104px;border:1px solid var(--line);border-radius:18px;background:linear-gradient(150deg,var(--surface),#101a29);padding:14px;text-align:right;display:flex;flex-direction:column;justify-content:space-between}
-.tile .ic{width:38px;height:38px;border-radius:12px;display:grid;place-items:center;background:#ffffff0d}
-.tile .ic svg{width:22px;height:22px}
-.tile b{font-size:18px}
+/* אריחים */
+.tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
+.tile{min-height:96px;border:1px solid var(--line);border-radius:18px;background:var(--card);padding:12px;text-align:right;display:flex;flex-direction:column;justify-content:space-between;gap:8px}
+.tile .ic{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;background:var(--soft)}
+.tile .ic svg{width:21px;height:21px}
+.tile b{font-size:16px;line-height:1.2}
+
+/* סיכום */
+.stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.stats div{background:var(--item);border:1px solid var(--line);border-radius:14px;padding:10px 6px;text-align:center;font-size:13px;color:var(--muted)}
+.stats b{display:block;font-size:24px;color:var(--ink);font-variant-numeric:tabular-nums;margin-bottom:1px}
 
 /* רשימות */
 .list{display:grid;gap:8px}
-.item{background:#0d1928;border:1px solid #263a51;border-radius:15px;padding:12px 14px;font-size:16px;display:flex;justify-content:space-between;gap:10px;align-items:center}
+.item{background:var(--item);border:1px solid var(--line);border-radius:15px;padding:12px 14px;font-size:16px;display:flex;justify-content:space-between;gap:10px;align-items:center;flex-wrap:wrap}
 .item .txt{min-width:0;flex:1;line-height:1.4;word-break:break-word}
 .item small{display:block;color:var(--muted);font-size:14px;margin-top:3px}
 .item .acts{display:flex;gap:6px;flex-shrink:0}
-.item.rem{flex-wrap:wrap}.item.rem .acts{width:100%;justify-content:flex-start}.item.rem .acts .btn{flex:1}.item.rem .acts .btn.icon{flex:0 0 46px}
-a.btn{color:var(--ink);text-decoration:none}
-.item.due{border-color:#7a6338;background:#211c14}
-.item.late{border-color:#7a3a42;background:#22141a}
+.item.wide .acts{width:100%}.item.wide .acts .btn{flex:1}.item.wide .acts .btn.icon{flex:0 0 46px}
+.item.due{border-color:#c79a3e99}.item.late{border-color:#d0505e99}
 .pill{font-size:12px;font-weight:700;padding:3px 8px;border-radius:99px;margin-inline-start:6px;vertical-align:2px}
-.pill.due{background:#f4cc8226;color:var(--gold)}
-.pill.late{background:#ff8d9626;color:var(--danger)}
-
-/* באנר תזכורות */
-.banner{display:flex;gap:12px;align-items:center;border:1px solid #7a6338;background:#2a2418;color:#f6dfb2;border-radius:18px;padding:13px 15px;margin-bottom:14px;font-size:16px;line-height:1.45;text-align:right;width:100%}
-.banner svg{width:26px;height:26px;flex-shrink:0}
+.pill.due{background:#f4cc8233;color:#c48a12}.pill.late{background:#ff8d9633;color:#e0485a}
+.km{font-size:20px;font-weight:800;font-variant-numeric:tabular-nums;white-space:nowrap}
 
 /* מזג אוויר */
 .wx-now{display:flex;align-items:center;gap:16px}
 .wx-ico{font-size:56px;line-height:1}
 .wx-temp{font-size:52px;font-weight:800;letter-spacing:-2px;line-height:1}
 .wx-desc{font-size:19px;margin-top:4px}
-.wx-meta{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
-.wx-meta div{background:#0d1928;border:1px solid #263a51;border-radius:14px;padding:10px;text-align:center;font-size:13px;color:var(--muted)}
-.wx-meta b{display:block;font-size:19px;color:var(--ink);margin-top:2px}
 .hours{display:flex;gap:8px;overflow-x:auto;margin-top:12px;padding-bottom:4px}
-.hours div{flex:0 0 66px;background:#0d1928;border:1px solid #263a51;border-radius:14px;padding:9px 4px;text-align:center;font-size:13px;color:var(--muted)}
-.hours b{display:block;color:var(--ink);font-size:17px}
-.hours span{display:block;font-size:22px;margin:3px 0}
+.hours div{flex:0 0 66px;background:var(--item);border:1px solid var(--line);border-radius:14px;padding:9px 4px;text-align:center;font-size:13px;color:var(--muted)}
+.hours b{display:block;color:var(--ink);font-size:17px}.hours span{display:block;font-size:22px;margin:3px 0}
 
-/* שירים */
-.song-now{border:1px solid #3a5a52;background:linear-gradient(140deg,#173a37,#132a32);border-radius:18px;padding:14px;margin-top:12px;font-size:18px;font-weight:700}
-.steps{margin:0;padding:0 20px 0 0;line-height:1.75;font-size:15px;color:#d5e0ec}
-.steps b{color:var(--mint)}
-details{border:1px solid var(--line);border-radius:16px;padding:4px 14px;margin-top:12px;background:#0d1928}
+/* חניה */
+.park-photo{width:100%;max-height:260px;object-fit:cover;border-radius:16px;border:1px solid var(--line);margin:4px 0 12px;display:block}
+
+/* שירים / הוראות */
+.song-now{border:1px solid var(--accent);background:var(--soft);border-radius:18px;padding:14px;margin-top:12px;font-size:18px;font-weight:700}
+.steps{margin:0;padding:0 20px 0 0;line-height:1.75;font-size:15px}
+.steps b{color:var(--accent)}
+[data-theme=light] .steps b{color:#0a6bd6}
+details{border:1px solid var(--line);border-radius:16px;padding:4px 14px;margin-top:12px;background:var(--item)}
 summary{min-height:46px;display:flex;align-items:center;font-weight:700;cursor:pointer;font-size:16px}
 details[open] summary{margin-bottom:6px}
+code{background:var(--soft);padding:2px 6px;border-radius:6px;font-size:13px;direction:ltr;unicode-bidi:embed;word-break:break-all}
 
 /* תפריט תחתון */
-nav{position:fixed;inset-inline:0;bottom:0;z-index:10;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:#0a1422f2;backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid #24384e}
+nav{position:fixed;inset-inline:0;bottom:0;z-index:10;padding:8px 10px calc(8px + env(safe-area-inset-bottom));background:var(--nav);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border-top:1px solid var(--line)}
 nav .in{max-width:720px;margin:auto;display:grid;grid-template-columns:repeat(5,1fr);gap:4px}
 nav button{border:0;background:transparent;color:var(--muted);min-height:58px;border-radius:14px;font-size:13px;font-weight:600;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;position:relative}
 nav button svg{width:25px;height:25px}
-nav button.on{color:var(--mint);background:#16313a}
-nav .dot{position:absolute;top:7px;inset-inline-end:calc(50% - 20px);width:10px;height:10px;border-radius:50%;background:var(--gold);border:2px solid #0a1422;display:none}
+nav button.on{color:var(--accent);background:var(--soft)}
+[data-theme=light] nav button.on{color:var(--accent)}
+nav .dot{position:absolute;top:7px;inset-inline-end:calc(50% - 20px);width:10px;height:10px;border-radius:50%;background:#f0b429;border:2px solid var(--bg);display:none}
 nav .dot.show{display:block}
 
-.safety{font-size:14px;color:#d9c49d;line-height:1.55;text-align:center;margin:8px 10px 0}
-.hidden{display:none!important}
-.toast{position:fixed;bottom:calc(92px + env(safe-area-inset-bottom));inset-inline:16px;max-width:520px;margin:auto;background:#1d3a35;border:1px solid #3f7366;color:#d9fbef;padding:13px 16px;border-radius:16px;font-size:16px;z-index:20;box-shadow:var(--shadow);opacity:0;transform:translateY(10px);transition:.2s;pointer-events:none;text-align:center}
+/* חלון צף */
+.sheet-bg{position:fixed;inset:0;background:#0009;z-index:30;display:none;align-items:flex-end;justify-content:center}
+.sheet-bg.on{display:flex}
+.sheet{width:100%;max-width:620px;max-height:88vh;overflow:auto;background:var(--card);border:1px solid var(--line);border-bottom:0;border-radius:24px 24px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));animation:up .2s ease}
+@keyframes up{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.sheet h3{font-size:21px;margin:0 0 4px}
+.sheet .grab{width:44px;height:5px;border-radius:9px;background:var(--line);margin:-6px auto 12px}
+.info-line{display:flex;gap:8px;align-items:center;font-size:16px;padding:8px 0;border-bottom:1px solid var(--line)}
+.info-line:last-of-type{border:0}
+.info-line span{color:var(--muted);min-width:78px}
+
+/* מצב נהיגה */
+#drive{position:fixed;inset:0;z-index:40;background:#000;color:#fff;display:none;flex-direction:column;padding:calc(env(safe-area-inset-top) + 12px) 14px calc(env(safe-area-inset-bottom) + 14px)}
+#drive.on{display:flex}
+.d-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px}
+.d-clock{font-size:54px;font-weight:800;font-variant-numeric:tabular-nums;letter-spacing:-1px;line-height:1}
+.d-sub{color:#bdbdbd;font-size:16px;margin-top:4px}
+.d-exit{min-height:56px;padding:0 20px;border-radius:16px;border:1px solid #333;background:#111;color:#fff;font-size:17px;font-weight:700}
+.d-grid{flex:1;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:12px}
+.dbtn{border:1px solid #2c2c2c;background:#111;color:#fff;border-radius:22px;font-size:22px;font-weight:800;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;padding:10px;text-align:center;line-height:1.2}
+.dbtn svg{width:40px;height:40px;color:#ffc93c}
+.dbtn small{font-size:15px;color:#bdbdbd;font-weight:600}
+.dbtn.hot{background:#ffc93c;color:#111;border-color:#ffc93c}.dbtn.hot svg{color:#111}.dbtn.hot small{color:#333}
+.d-status{min-height:26px;text-align:center;color:#ffc93c;font-size:17px;margin-top:10px}
+@media (orientation:landscape) and (max-height:500px){.d-grid{grid-template-columns:repeat(3,1fr)}.d-clock{font-size:40px}}
+
+.toast{position:fixed;bottom:calc(92px + env(safe-area-inset-bottom));inset-inline:16px;max-width:520px;margin:auto;background:var(--card2);border:1px solid var(--accent);color:var(--ink);padding:13px 16px;border-radius:16px;font-size:16px;z-index:50;box-shadow:0 12px 30px #0005;opacity:0;transform:translateY(10px);transition:.2s;pointer-events:none;text-align:center}
 .toast.show{opacity:1;transform:none}
 
-@media(min-width:620px){.tiles{grid-template-columns:repeat(4,1fr)}.favs{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:620px){.favs{grid-template-columns:repeat(3,1fr)}}
 </style>
 </head>
 <body>
 
-<!-- סמלים -->
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="i-home" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></symbol>
   <symbol id="i-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></symbol>
@@ -153,56 +188,105 @@ nav .dot.show{display:block}
   <symbol id="i-bell" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 8a6 6 0 1 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.9 1.9 0 0 0 3.4 0"/></symbol>
   <symbol id="i-nav" viewBox="0 0 24 24" fill="currentColor"><path d="M3 11 21 3l-8 18-2-8z"/></symbol>
   <symbol id="i-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="9" y="2" width="6" height="12" rx="3"/><path d="M5 10a7 7 0 0 0 14 0M12 17v4"/></symbol>
-  <symbol id="i-note" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6M8 13h8M8 17h5"/></symbol>
+  <symbol id="i-car" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14v-5l-2-5H7l-2 5z"/><path d="M3 12h18"/><circle cx="7.5" cy="17" r="1.8"/><circle cx="16.5" cy="17" r="1.8"/></symbol>
+  <symbol id="i-route" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="19" r="2.5"/><circle cx="18" cy="5" r="2.5"/><path d="M8.5 19H16a3.5 3.5 0 0 0 0-7H8a3.5 3.5 0 0 1 0-7h7.5"/></symbol>
+  <symbol id="i-chat" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 12a8.5 8.5 0 0 1-12.6 7.4L3 21l1.6-5.2A8.5 8.5 0 1 1 21 12z"/><path d="M8 11h8M8 14.5h5"/></symbol>
+  <symbol id="i-park" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="18" height="18" rx="4"/><path d="M9.5 17V7h3.5a3 3 0 0 1 0 6H9.5"/></symbol>
+  <symbol id="i-more" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="5" cy="12" r="1.6"/><circle cx="12" cy="12" r="1.6"/><circle cx="19" cy="12" r="1.6"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 1.1 4.2 2 2 0 0 1 3.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L7 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.9 2z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4v16l13-8z"/></symbol>
+  <symbol id="i-stop" viewBox="0 0 24 24" fill="currentColor"><rect x="6" y="6" width="12" height="12" rx="2"/></symbol>
 </svg>
 
 <div class="app">
 <header>
   <div class="brand">
     <div class="logo"><svg viewBox="0 0 512 512"><path d="M256 104c-83 0-150 67-150 150v100h64V254c0-48 38-86 86-86s86 38 86 86v100h64V254c0-83-67-150-150-150Z" fill="#08251f"/><circle cx="256" cy="254" r="37" fill="#08251f"/></svg></div>
-    <div><h1>הדרך שלי</h1><p>העוזר האישי לנהיגה</p></div>
+    <div><h1>הדרך שלי</h1><p id="greet">העוזר האישי לנהיגה</p></div>
   </div>
-  <div class="clock"><b id="clockTime">--:--</b><span id="clockDate"></span></div>
+  <div class="hdr-r">
+    <div class="clock"><b id="clockTime">--:--</b><span id="clockDate"></span></div>
+    <button class="drive-btn" onclick="openDrive()" aria-label="מצב נהיגה"><svg><use href="#i-car"/></svg></button>
+  </div>
 </header>
 
 <!-- ===== בית ===== -->
 <section class="view on" id="v-home">
-  <button class="banner hidden" id="dueBanner" onclick="go('remind')"><svg><use href="#i-bell"/></svg><span id="dueText"></span></button>
+  <button class="banner go hidden" id="tripBanner" onclick="go('trips')"><svg><use href="#i-route"/></svg><span class="grow" id="tripBannerText"></span><b>סיים ›</b></button>
+  <button class="banner warn hidden" id="dueBanner" onclick="go('remind')"><svg><use href="#i-bell"/></svg><span id="dueText"></span></button>
 
   <div class="card">
     <h3>לאן נוסעים?</h3>
-    <div class="seg" role="tablist" aria-label="אפליקציית ניווט">
+    <div class="seg" aria-label="אפליקציית ניווט">
       <button id="segWaze" onclick="setNav('waze')">Waze</button>
       <button id="segGoogle" onclick="setNav('google')">Google Maps</button>
     </div>
     <input id="destination" placeholder="כתובת או שם מקום" aria-label="יעד" enterkeyhint="go" autocomplete="off">
     <div class="row">
-      <button class="btn primary" style="flex:1" onclick="navigateTo($('destination').value)"><svg width="20" height="20"><use href="#i-nav"/></svg> <span id="goLabel">נווט ב-Waze</span></button>
-      <button class="btn" onclick="addFavFromInput()" aria-label="שמור כיעד קבוע">☆ שמור</button>
+      <button class="btn primary" style="flex:1" onclick="navigateTo({q:$('destination').value})"><svg><use href="#i-nav"/></svg><span id="goLabel">נווט ב-Waze</span></button>
+      <button class="btn" onclick="editFav(null,$('destination').value)">☆ שמור</button>
     </div>
     <div class="status" id="navStatus"></div>
   </div>
 
-  <div class="card" id="favCard">
-    <h3>יעדים קבועים <button class="btn sm ghost" id="editFavBtn" onclick="toggleFavEdit()">עריכה</button></h3>
+  <div class="card">
+    <h3>יעדים קבועים <button class="btn sm ghost" onclick="editFav(null,'')">+ הוסף</button></h3>
     <div class="favs" id="favList"></div>
   </div>
 
   <div class="tiles">
-    <button class="tile" onclick="go('weather');loadWeather()"><span class="ic" style="color:var(--gold)"><svg><use href="#i-sun"/></svg></span><b>מזג אוויר</b></button>
-    <button class="tile" onclick="go('stops')"><span class="ic" style="color:var(--blue)"><svg><use href="#i-pin"/></svg></span><b>עצירות</b></button>
-    <button class="tile" onclick="go('music');recognizeSong()"><span class="ic" style="color:var(--mint)"><svg><use href="#i-music"/></svg></span><b>זהה שיר</b></button>
-    <button class="tile" onclick="go('remind');setTimeout(()=>$('memoText').focus(),150)"><span class="ic" style="color:#c9b2ff"><svg><use href="#i-note"/></svg></span><b>תזכיר מהיר</b></button>
+    <button class="tile" onclick="toggleTrip()"><span class="ic" style="color:var(--accent)"><svg><use href="#i-route"/></svg></span><b id="tileTrip">התחל נסיעה</b></button>
+    <button class="tile" onclick="onMyWayPick()"><span class="ic" style="color:#25d366"><svg><use href="#i-chat"/></svg></span><b>אני בדרך</b></button>
+    <button class="tile" onclick="go('park')"><span class="ic" style="color:#5aa9ff"><svg><use href="#i-park"/></svg></span><b>איפה חניתי</b></button>
+    <button class="tile" onclick="go('music');recognizeSong()"><span class="ic" style="color:#c084fc"><svg><use href="#i-music"/></svg></span><b>זהה שיר</b></button>
+    <button class="tile" onclick="go('weather');loadWeather()"><span class="ic" style="color:#f5b83d"><svg><use href="#i-sun"/></svg></span><b>מזג אוויר</b></button>
+    <button class="tile" onclick="go('stops')"><span class="ic" style="color:#fb7185"><svg><use href="#i-pin"/></svg></span><b>עצירות</b></button>
   </div>
 
-  <p class="safety">מגדירים יעד וכותבים רק בעצירה בטוחה.</p>
+  <div class="card" onclick="go('trips')" style="cursor:pointer">
+    <h3>היום שלך <span class="muted" style="font-size:14px;font-weight:600">פירוט ›</span></h3>
+    <div class="stats"><div><b id="sTrips">0</b>נסיעות</div><div><b id="sKm">0</b>ק״מ</div><div><b id="sMin">0</b>דק׳ נהיגה</div></div>
+    <div class="muted" id="sMore" style="font-size:15px;margin-top:10px;line-height:1.5"></div>
+  </div>
+</section>
+
+<!-- ===== נסיעות ===== -->
+<section class="view" id="v-trips">
+  <h2 class="title">יומן נסיעות</h2>
+  <div class="card">
+    <div id="tripLive"></div>
+    <button class="btn primary full" id="tripBtn" style="min-height:66px;font-size:19px" onclick="toggleTrip()"></button>
+    <div class="status" id="tripStatus"></div>
+    <p class="muted" style="font-size:14px;line-height:1.55;margin:6px 0 0">המרחק נמדד ב-GPS כשהאפליקציה פתוחה. אם עברת ל-Waze, בסיום הנסיעה יחושב מרחק לפי מסלול הנסיעה מנקודת היציאה ליעד.</p>
+  </div>
+  <div class="card">
+    <h3>נסיעות</h3>
+    <div class="row" style="margin-bottom:10px"><input type="month" id="tripMonth" onchange="renderTrips()" aria-label="חודש"><button class="btn" onclick="exportTrips()">⬇ לאקסל</button></div>
+    <div class="stats" style="margin-bottom:10px"><div><b id="mTrips">0</b>נסיעות</div><div><b id="mKm">0</b>ק״מ</div><div><b id="mHrs">0</b>שעות</div></div>
+    <div id="tripList" class="list"></div>
+    <button class="btn full ghost" style="margin-top:10px" onclick="addManualTrip()">+ הוסף נסיעה ידנית</button>
+  </div>
+</section>
+
+<!-- ===== חניה ===== -->
+<section class="view" id="v-park">
+  <h2 class="title">איפה חניתי</h2>
+  <div class="card">
+    <div id="parkInfo"></div>
+    <input id="parkNote" placeholder="הערה, למשל: קומה ‎-2, ליד המעלית" aria-label="הערה לחניה">
+    <div class="grid2">
+      <button class="btn primary" onclick="savePark()"><svg><use href="#i-pin"/></svg>חניתי כאן</button>
+      <label class="btn" style="margin:0">📷 צלם<input type="file" accept="image/*" capture="environment" class="hidden" onchange="parkPhoto(this)"></label>
+    </div>
+    <div class="status" id="parkStatus"></div>
+  </div>
 </section>
 
 <!-- ===== מזג אוויר ===== -->
 <section class="view" id="v-weather">
   <h2 class="title">מזג אוויר</h2>
   <div class="card">
-    <div id="wxResult" class="muted" style="font-size:16px">לחץ לרענון כדי לקבל תחזית לפי המיקום שלך.</div>
+    <div id="wxResult" class="muted">לחץ לרענון כדי לקבל תחזית לפי המיקום שלך.</div>
     <div class="status" id="wxStatus"></div>
     <button class="btn full" style="margin-top:12px" onclick="loadWeather()">↻ רענן תחזית</button>
   </div>
@@ -214,11 +298,8 @@ nav .dot.show{display:block}
   <div class="card">
     <div class="row">
       <select id="placeType" aria-label="סוג מקום">
-        <option value="cafe">בתי קפה</option>
-        <option value="restaurant">מסעדות</option>
-        <option value="fast_food">אוכל מהיר</option>
-        <option value="toilets">שירותים ציבוריים</option>
-        <option value="parking">חניונים</option>
+        <option value="cafe">בתי קפה</option><option value="restaurant">מסעדות</option><option value="fast_food">אוכל מהיר</option>
+        <option value="toilets">שירותים ציבוריים</option><option value="parking">חניונים</option>
       </select>
       <button class="btn primary" onclick="findPlaces()">חפש</button>
     </div>
@@ -227,146 +308,444 @@ nav .dot.show{display:block}
   </div>
 </section>
 
-<!-- ===== מוזיקה ===== -->
+<!-- ===== שירים ===== -->
 <section class="view" id="v-music">
   <h2 class="title">זיהוי שירים</h2>
   <div class="card">
-    <button class="btn primary full" style="min-height:72px;font-size:20px" onclick="recognizeSong()"><svg width="24" height="24"><use href="#i-music"/></svg> זהה את השיר שמתנגן</button>
+    <button class="btn primary full" style="min-height:72px;font-size:20px" onclick="recognizeSong()"><svg><use href="#i-music"/></svg>זהה את השיר שמתנגן</button>
     <div class="status" id="songStatus"></div>
     <div id="songNow" class="song-now hidden"></div>
     <button class="btn full" style="margin-top:10px" onclick="pasteSong()">📋 שמור שיר שזוהה מהלוח</button>
-
     <details id="setupBox">
-      <summary>הגדרה חד-פעמית באייפון (2 דקות)</summary>
+      <summary>הגדרת הקיצור באייפון</summary>
       <ol class="steps">
-        <li>פתח את אפליקציית <b>קיצורים</b> (Shortcuts) ולחץ <b>+</b>.</li>
-        <li>הוסף פעולה: חפש <b>Shazam</b> ובחר <b>זיהוי מוזיקה</b> (Recognize Music).</li>
-        <li>הוסף פעולה <b>טקסט</b>, והכנס בה את המשתנה <b>שם</b> של השיר, מקף, ואת <b>אמן</b>.</li>
-        <li>הוסף <b>הקראת טקסט</b> (Speak Text) כדי שהשם יוקרא בקול בזמן נהיגה.</li>
-        <li>הוסף <b>העתקה ללוח</b> (Copy to Clipboard) ואחריה <b>עצירה ופלט</b> (Stop and Output) עם אותו טקסט.</li>
-        <li>תן לקיצור את השם בדיוק כמו בשדה למטה, ושמור.</li>
+        <li>בקיצורים: <b>זיהוי מוזיקה</b> ← <b>אם</b> יש ערך.</li>
+        <li><b>מלל</b>: לחץ על המשתנה הראשון ובחר <b>שם</b>, ועל השני <b>אמן</b>.</li>
+        <li><b>הצגת העדכון</b> או <b>הקראת טקסט</b> עם המלל.</li>
+        <li><b>העתקה ללוח</b> עם המלל, ואז <b>עצירה ופלט</b> עם המלל.</li>
+        <li>שם הקיצור חייב להיות כמו בשדה למטה.</li>
       </ol>
-      <label class="muted" for="scName" style="font-size:14px">שם הקיצור:</label>
+      <label class="lb" for="scName">שם הקיצור:</label>
       <input id="scName" onchange="saveScName()">
-      <p class="muted" style="font-size:14px;line-height:1.55;margin:0 0 10px">כשהזיהוי מסתיים תחזור לכאן, והשיר יישמר לבד. אם לא — לחץ "שמור שיר שזוהה מהלוח".</p>
     </details>
   </div>
-
-  <div class="card">
-    <h3>שירים שזיהית</h3>
-    <div id="songList" class="list"></div>
-  </div>
+  <div class="card"><h3>שירים שזיהית</h3><div id="songList" class="list"></div></div>
 </section>
 
 <!-- ===== תזכורות ===== -->
 <section class="view" id="v-remind">
   <h2 class="title">תזכורות ותזכירים</h2>
-
   <div class="card">
     <h3>תזכורת חדשה</h3>
     <input id="remTitle" placeholder="מה להזכיר לך?" aria-label="נושא התזכורת">
-    <div class="row" style="margin-bottom:10px">
-      <input id="remDate" type="date" aria-label="תאריך">
-      <input id="remTime" type="time" aria-label="שעה">
-    </div>
+    <div class="row" style="margin-bottom:10px"><input id="remDate" type="date" aria-label="תאריך"><input id="remTime" type="time" aria-label="שעה"></div>
     <select id="remBefore" aria-label="מתי להתריע">
-      <option value="0">התראה בזמן התזכורת</option>
-      <option value="15">גם 15 דקות לפני</option>
-      <option value="60">גם שעה לפני</option>
-      <option value="1440">גם יום לפני</option>
+      <option value="0">התראה בזמן התזכורת</option><option value="15">גם 15 דקות לפני</option><option value="60">גם שעה לפני</option><option value="1440">גם יום לפני</option>
     </select>
     <button class="btn primary full" onclick="addReminder()">הוסף ופתח ביומן</button>
     <div class="status" id="remStatus"></div>
-    <p class="muted" style="font-size:14px;line-height:1.55;margin:8px 0 0">ההתראה תגיע מהיומן של הטלפון — גם כשהאפליקציה סגורה.</p>
+    <p class="muted" style="font-size:14px;line-height:1.55;margin:6px 0 0">ההתראה מגיעה מהיומן של הטלפון — גם כשהאפליקציה סגורה.</p>
   </div>
-
-  <div class="card">
-    <h3>התזכורות שלך</h3>
-    <div id="reminderList" class="list"></div>
-  </div>
-
+  <div class="card"><h3>התזכורות שלך</h3><div id="reminderList" class="list"></div></div>
   <div class="card">
     <h3>תזכיר מהדרך</h3>
     <textarea id="memoText" placeholder="מה חשוב לזכור?"></textarea>
-    <div class="row">
-      <button class="btn" style="flex:1" onclick="startVoice()"><svg width="20" height="20"><use href="#i-mic"/></svg> הכתבה</button>
-      <button class="btn primary" style="flex:1" onclick="saveMemo()">שמור</button>
-    </div>
+    <div class="row"><button class="btn" style="flex:1" onclick="startVoice()"><svg><use href="#i-mic"/></svg>הכתבה</button><button class="btn primary" style="flex:1" onclick="saveMemo()">שמור</button></div>
     <div class="status" id="memoStatus"></div>
     <div id="memoList" class="list" style="margin-top:8px"></div>
+  </div>
+</section>
+
+<!-- ===== עוד / הגדרות ===== -->
+<section class="view" id="v-more">
+  <h2 class="title">עוד</h2>
+  <div class="tiles">
+    <button class="tile" onclick="go('park')"><span class="ic" style="color:#5aa9ff"><svg><use href="#i-park"/></svg></span><b>איפה חניתי</b></button>
+    <button class="tile" onclick="go('weather');loadWeather()"><span class="ic" style="color:#f5b83d"><svg><use href="#i-sun"/></svg></span><b>מזג אוויר</b></button>
+    <button class="tile" onclick="go('stops')"><span class="ic" style="color:#fb7185"><svg><use href="#i-pin"/></svg></span><b>עצירות</b></button>
+  </div>
+
+  <div class="card">
+    <h3>עיצוב</h3>
+    <div class="seg" id="themeSeg">
+      <button data-t="auto" onclick="setTheme('auto')">אוטומטי</button>
+      <button data-t="dark" onclick="setTheme('dark')">כהה</button>
+      <button data-t="light" onclick="setTheme('light')">בהיר</button>
+      <button data-t="car" onclick="setTheme('car')">רכב</button>
+    </div>
+    <p class="muted" id="themeNote" style="font-size:14px;margin:0;line-height:1.5"></p>
+  </div>
+
+  <div class="card">
+    <h3>פקודות סירי</h3>
+    <p class="sub">כך אומרים למשל "היי סירי, הביתה" והניווט נפתח לבד.</p>
+    <ol class="steps">
+      <li>לחץ על <b>העתק</b> ליד היעד.</li>
+      <li>בקיצורים: <b>+</b> ← פעולה <b>פתיחת כתובות URL</b> ← הדבק את הקישור.</li>
+      <li>תן לקיצור שם קצר, למשל <b>הביתה</b>, ושמור.</li>
+    </ol>
+    <div id="siriList" class="list" style="margin-top:10px"></div>
+  </div>
+
+  <div class="card">
+    <h3>גיבוי ושחזור</h3>
+    <p class="sub">כל הנתונים שמורים רק בטלפון. כדאי לגבות מדי פעם, ובמיוחד לפני החלפת טלפון.</p>
+    <div class="grid2">
+      <button class="btn" onclick="backup()">⬇ גיבוי לקובץ</button>
+      <label class="btn" style="margin:0">⬆ שחזור<input type="file" accept=".json,application/json" class="hidden" onchange="restore(this)"></label>
+    </div>
+    <div class="status" id="bkStatus"></div>
   </div>
 </section>
 </div>
 
 <nav aria-label="תפריט ראשי"><div class="in">
   <button data-v="home" class="on" onclick="go('home')"><svg><use href="#i-home"/></svg>בית</button>
-  <button data-v="weather" onclick="go('weather');if(!wxLoaded)loadWeather()"><svg><use href="#i-sun"/></svg>מזג אוויר</button>
-  <button data-v="stops" onclick="go('stops')"><svg><use href="#i-pin"/></svg>עצירות</button>
-  <button data-v="music" onclick="go('music')"><svg><use href="#i-music"/></svg>שירים</button>
+  <button data-v="trips" onclick="go('trips')"><svg><use href="#i-route"/></svg>נסיעות</button>
   <button data-v="remind" onclick="go('remind')"><svg><use href="#i-bell"/></svg>תזכורות<i class="dot" id="navDot"></i></button>
+  <button data-v="music" onclick="go('music')"><svg><use href="#i-music"/></svg>שירים</button>
+  <button data-v="more" onclick="go('more')"><svg><use href="#i-more"/></svg>עוד</button>
 </div></nav>
+
+<!-- חלון צף -->
+<div class="sheet-bg" id="sheetBg" onclick="if(event.target===this)closeSheet()"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+
+<!-- מצב נהיגה -->
+<div id="drive" role="dialog" aria-label="מצב נהיגה">
+  <div class="d-top">
+    <div><div class="d-clock" id="dClock">--:--</div><div class="d-sub" id="dSub"></div></div>
+    <button class="d-exit" onclick="closeDrive()">יציאה ✕</button>
+  </div>
+  <div class="d-grid" id="dGrid"></div>
+  <div class="d-status" id="dStatus"></div>
+</div>
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
 <script>
+/* ================= כלים ================= */
 const $=id=>document.getElementById(id);
 const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 function read(k,d){try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch{return d}}
-function write(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch{toast('לא ניתן לשמור במכשיר הזה')}}
-function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2600)}
-function setStatus(id,msg,err){const el=$(id);el.textContent=msg||'';el.classList.toggle('err',!!err)}
+function write(k,v){try{localStorage.setItem(k,JSON.stringify(v));return true}catch{toast('אין מספיק מקום לשמירה במכשיר');return false}}
+function toast(msg){const t=$('toast');t.textContent=msg;t.classList.add('show');clearTimeout(t._h);t._h=setTimeout(()=>t.classList.remove('show'),2800)}
+function setStatus(id,msg,err){const el=$(id);if(!el)return;el.textContent=msg||'';el.classList.toggle('err',!!err)}
 const pad=n=>String(n).padStart(2,'0');
+const uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const HE_DAYS=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
+const hm=d=>pad(d.getHours())+':'+pad(d.getMinutes());
+const dmy=d=>d.getDate()+'/'+(d.getMonth()+1);
+const isoDay=d=>`${d.getFullYear()}-${pad(d.getMonth()+1)}-${pad(d.getDate())}`;
+const BASE=location.origin+location.pathname;
 
-/* ---------- ניווט בין מסכים ---------- */
+/* ================= מסכים ================= */
+const VIEWS=['home','trips','park','weather','stops','music','remind','more'];
+const NAV_OF={park:'more',weather:'more',stops:'more'};
 function go(v){
+  if(!VIEWS.includes(v))v='home';
   document.querySelectorAll('.view').forEach(s=>s.classList.toggle('on',s.id==='v-'+v));
-  document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===v));
-  if(location.hash!=='#'+v)history.replaceState(null,'','#'+v);
+  const nv=NAV_OF[v]||v;document.querySelectorAll('nav button').forEach(b=>b.classList.toggle('on',b.dataset.v===nv));
+  if(location.hash!=='#'+v)history.replaceState(null,'',location.pathname+location.search+'#'+v);
   window.scrollTo({top:0});
+  if(v==='park')renderPark();if(v==='trips')renderTrips();if(v==='more')renderSiri();
 }
 
-/* ---------- שעון ---------- */
-function tick(){const d=new Date();$('clockTime').textContent=pad(d.getHours())+':'+pad(d.getMinutes());$('clockDate').textContent='יום '+HE_DAYS[d.getDay()]+', '+d.getDate()+'/'+(d.getMonth()+1)}
-
-/* ---------- ניווט ---------- */
-let navApp=read('dms_nav','waze');
-function setNav(m){navApp=m;write('dms_nav',m);$('segWaze').classList.toggle('on',m==='waze');$('segGoogle').classList.toggle('on',m==='google');$('goLabel').textContent=m==='google'?'נווט ב-Google Maps':'נווט ב-Waze'}
-function navUrl({q,lat,lon}){
-  if(navApp==='google'){const dest=lat!=null?`${lat},${lon}`:encodeURIComponent(q);return `https://www.google.com/maps/dir/?api=1&destination=${dest}&travelmode=driving`}
-  return lat!=null?`https://waze.com/ul?ll=${lat}%2C${lon}&navigate=yes`:`https://waze.com/ul?q=${encodeURIComponent(q)}&navigate=yes`;
+/* ================= ערכות עיצוב ================= */
+let themePref=read('dms_theme','auto');
+function sunTimes(date,lat,lon){
+  const r=Math.PI/180,y=date.getFullYear(),m=date.getMonth(),d=date.getDate();
+  const day=Math.floor((Date.UTC(y,m,d)-Date.UTC(y,0,0))/864e5),g=2*Math.PI/365*(day-1);
+  const eqt=229.18*(0.000075+0.001868*Math.cos(g)-0.032077*Math.sin(g)-0.014615*Math.cos(2*g)-0.040849*Math.sin(2*g));
+  const dec=0.006918-0.399912*Math.cos(g)+0.070257*Math.sin(g)-0.006758*Math.cos(2*g)+0.000907*Math.sin(2*g)-0.002697*Math.cos(3*g)+0.00148*Math.sin(3*g);
+  const ha=Math.acos(Math.min(1,Math.max(-1,Math.cos(90.833*r)/(Math.cos(lat*r)*Math.cos(dec))-Math.tan(lat*r)*Math.tan(dec))))/r;
+  const base=Date.UTC(y,m,d);return{rise:new Date(base+(720-4*(lon+ha)-eqt)*6e4),set:new Date(base+(720-4*(lon-ha)-eqt)*6e4)};
 }
-function navigateTo(q){q=(q||'').trim();if(!q){setStatus('navStatus','הקלד יעד קודם',true);$('destination').focus();return}setStatus('navStatus','');location.href=navUrl({q})}
-function routeTo(lat,lon){location.href=navUrl({lat,lon})}
-
-/* ---------- יעדים קבועים ---------- */
-function favs(){return read('dms_favs',[])}
-function renderFavs(){
-  const a=favs();
-  $('favList').innerHTML=a.length?a.map((f,i)=>`<div class="fav" role="button" tabindex="0" onclick="favTap(${i})"><b>${esc(f.name)}</b><small>${esc(f.q)}</small><button class="del" aria-label="מחק ${esc(f.name)}" onclick="event.stopPropagation();delFav(${i})">✕</button></div>`).join('')
-  :`<div class="empty" style="grid-column:1/-1">עוד אין יעדים קבועים. הקלד כתובת למעלה ולחץ "☆ שמור" — למשל אתר עבודה או הבית.</div>`;
-  $('editFavBtn').classList.toggle('hidden',!a.length);
-  if(!a.length)$('favCard').classList.remove('editing');
+function resolvedTheme(){
+  if(themePref!=='auto')return themePref;
+  const p=read('dms_lastpos',{lat:32.0,lon:34.8}),now=new Date(),s=sunTimes(now,p.lat,p.lon);
+  return now>=s.rise&&now<s.set?'light':'dark';
 }
-function favTap(i){if($('favCard').classList.contains('editing'))return;const f=favs()[i];if(f)navigateTo(f.q)}
-function addFavFromInput(){
-  const q=$('destination').value.trim();if(!q){setStatus('navStatus','הקלד קודם כתובת כדי לשמור אותה',true);return}
-  const name=(prompt('איך לקרוא ליעד הזה?',q.split(',')[0])||'').trim();if(!name)return;
-  const a=favs();a.push({name,q});write('dms_favs',a);renderFavs();toast('היעד נשמר');
+function applyTheme(){
+  const t=resolvedTheme();document.documentElement.dataset.theme=t;
+  $('metaTheme').content=getComputedStyle(document.documentElement).getPropertyValue('--meta').trim()||'#0b0f17';
+  document.querySelectorAll('#themeSeg button').forEach(b=>b.classList.toggle('on',b.dataset.t===themePref));
+  if(themePref==='auto'){const p=read('dms_lastpos',{lat:32.0,lon:34.8}),s=sunTimes(new Date(),p.lat,p.lon);$('themeNote').textContent=`בהיר מהזריחה (${hm(s.rise)}) עד השקיעה (${hm(s.set)}), כהה בשאר הזמן.`}
+  else $('themeNote').textContent={dark:'כהה מודרני — נוח בעיניים.',light:'בהיר — הכי קריא בשמש חזקה.',car:'לוח מחוונים — שחור מלא וניגודיות מקסימלית.'}[themePref];
 }
-function delFav(i){const a=favs();a.splice(i,1);write('dms_favs',a);renderFavs()}
-function toggleFavEdit(){const c=$('favCard');c.classList.toggle('editing');$('editFavBtn').textContent=c.classList.contains('editing')?'סיום':'עריכה'}
+function setTheme(t){themePref=t;write('dms_theme',t);applyTheme()}
 
-/* ---------- מיקום ---------- */
-function getPosition(){return new Promise((res,rej)=>{if(!navigator.geolocation)return rej(new Error('הדפדפן אינו תומך במיקום'));navigator.geolocation.getCurrentPosition(res,rej,{enableHighAccuracy:true,timeout:15000,maximumAge:60000})})}
+/* ================= שעון וברכה ================= */
+function tick(){
+  const d=new Date(),h=d.getHours();
+  $('clockTime').textContent=hm(d);$('clockDate').textContent='יום '+HE_DAYS[d.getDay()]+', '+dmy(d);
+  $('greet').textContent=h<5?'לילה טוב':h<12?'בוקר טוב':h<17?'צהריים טובים':h<21?'ערב טוב':'לילה טוב';
+  $('dClock').textContent=hm(d);
+}
+
+/* ================= מיקום ושירותים חיצוניים ================= */
+function getPosition(){return new Promise((res,rej)=>{if(!navigator.geolocation)return rej(new Error('הדפדפן אינו תומך במיקום'));navigator.geolocation.getCurrentPosition(p=>{write('dms_lastpos',{lat:+p.coords.latitude.toFixed(3),lon:+p.coords.longitude.toFixed(3)});res(p)},rej,{enableHighAccuracy:true,timeout:15000,maximumAge:30000})})}
 function geoError(e){
   if(e&&e.code===1)return'לא ניתנה הרשאת מיקום. באייפון: הגדרות ← פרטיות ← שירותי מיקום ← Safari ← "בזמן השימוש".';
   if(e&&e.code===2)return'לא הצלחנו לקבוע מיקום. נסה שוב בעוד רגע.';
   if(e&&e.code===3)return'איתור המיקום לקח יותר מדי זמן. נסה שוב.';
-  return (e&&e.message)||'משהו השתבש. נסה שוב.';
+  return(e&&e.message)||'משהו השתבש. נסה שוב.';
+}
+function distKm(a,b,c,d){const R=6371,r=Math.PI/180,x=(c-a)*r,y=(d-b)*r,h=Math.sin(x/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin(y/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
+async function geocode(q){
+  const cache=read('dms_geo',{});if(cache[q])return cache[q];
+  const r=await fetch(`https://nominatim.openstreetmap.org/search?format=json&limit=1&countrycodes=il&accept-language=he&q=${encodeURIComponent(q)}`);
+  if(!r.ok)throw new Error('לא הצלחנו למצוא את הכתובת');const d=await r.json();if(!d[0])throw new Error('הכתובת לא נמצאה במפה');
+  const v={lat:+d[0].lat,lon:+d[0].lon};cache[q]=v;const keys=Object.keys(cache);if(keys.length>80)delete cache[keys[0]];write('dms_geo',cache);return v;
+}
+async function placeName(lat,lon){
+  try{const r=await fetch(`https://nominatim.openstreetmap.org/reverse?format=json&zoom=16&accept-language=he&lat=${lat}&lon=${lon}`);if(!r.ok)return'';const d=await r.json(),a=d.address||{};
+    const city=a.city||a.town||a.village||a.municipality||'',street=a.road||a.neighbourhood||a.suburb||'';return[street,city].filter(Boolean).join(', ')||(d.display_name||'').split(',').slice(0,2).join(',')}catch{return''}
+}
+async function route(a,b){
+  const r=await fetch(`https://router.project-osrm.org/route/v1/driving/${a.lon},${a.lat};${b.lon},${b.lat}?overview=false`);
+  if(!r.ok)throw new Error('route');const d=await r.json();if(!d.routes||!d.routes[0])throw new Error('route');
+  return{km:d.routes[0].distance/1000,min:d.routes[0].duration/60};
 }
 
-/* ---------- מזג אוויר ---------- */
+/* ================= ניווט ================= */
+let navApp=read('dms_nav','waze');
+function setNav(m){navApp=m;write('dms_nav',m);$('segWaze').classList.toggle('on',m==='waze');$('segGoogle').classList.toggle('on',m==='google');$('goLabel').textContent=m==='google'?'נווט ב-Google Maps':'נווט ב-Waze'}
+function navUrl({q,lat,lon}){
+  if(navApp==='google'){const dest=lat!=null?`${lat},${lon}`:encodeURIComponent(q);return`https://www.google.com/maps/dir/?api=1&destination=${dest}&travelmode=driving`}
+  return lat!=null?`https://waze.com/ul?ll=${lat}%2C${lon}&navigate=yes`:`https://waze.com/ul?q=${encodeURIComponent(q)}&navigate=yes`;
+}
+function navigateTo(dest){
+  const q=(dest.q||'').trim();if(!q&&dest.lat==null){setStatus('navStatus','הקלד יעד קודם',true);$('destination').focus();return}
+  setStatus('navStatus','');
+  write('dms_lastdest',{name:dest.name||q,q,phone:dest.phone||'',lat:dest.lat,lon:dest.lon});
+  const t=read('dms_trip',null);if(t&&!t.dest){t.dest=dest.name||q;write('dms_trip',t)}
+  location.href=navUrl(dest);
+}
+
+/* ================= יעדים קבועים / כרטיס אתר ================= */
+function favs(){return read('dms_favs',[]).map(f=>f.id?f:{...f,id:uid()})}
+function saveFavs(a){write('dms_favs',a)}
+function favById(id){return favs().find(f=>f.id===id)}
+function renderFavs(){
+  const a=favs();saveFavs(a);
+  $('favList').innerHTML=a.length?a.map(f=>`<div class="fav" role="button" tabindex="0" onclick="navigateTo(favById('${f.id}'))"><b>${f.pin?'<span class="star">★</span> ':''}${esc(f.name)}</b><small>${esc(f.contact||f.q)}</small><button class="more" aria-label="כרטיס ${esc(f.name)}" onclick="event.stopPropagation();siteCard('${f.id}')">⋯</button></div>`).join('')
+  :`<div class="empty" style="grid-column:1/-1">עוד אין יעדים קבועים. לחץ "+ הוסף" — אתר עבודה, משרד או הבית.</div>`;
+}
+function openSheet(html){$('sheet').innerHTML='<div class="grab"></div>'+html;$('sheetBg').classList.add('on')}
+function closeSheet(){$('sheetBg').classList.remove('on')}
+function siteCard(id){
+  const f=favById(id);if(!f)return;
+  const line=(k,v)=>v?`<div class="info-line"><span>${k}</span><b>${esc(v)}</b></div>`:'';
+  openSheet(`<h3>${esc(f.name)}</h3><div class="muted" style="margin-bottom:10px">${esc(f.q)}</div>
+    ${line('איש קשר',f.contact)}${line('טלפון',f.phone)}${line('קוד שער',f.gate)}${line('הערות',f.notes)}
+    <div class="grid2" style="margin-top:14px">
+      <button class="btn primary" onclick="closeSheet();navigateTo(favById('${f.id}'))"><svg><use href="#i-nav"/></svg>נווט</button>
+      <button class="btn" onclick="closeSheet();onMyWay(favById('${f.id}'))"><svg><use href="#i-chat"/></svg>אני בדרך</button>
+      ${f.phone?`<a class="btn" href="tel:${esc(f.phone.replace(/[^\d+]/g,''))}"><svg><use href="#i-phone"/></svg>חייג</a>`:''}
+      <button class="btn" onclick="editFav('${f.id}')">✎ עריכה</button>
+    </div>`);
+}
+function editFav(id,prefillQ){
+  const f=id?favById(id):{name:'',q:(prefillQ||'').trim(),contact:'',phone:'',gate:'',notes:'',pin:false};
+  openSheet(`<h3>${id?'עריכת יעד':'יעד קבוע חדש'}</h3><div style="height:10px"></div>
+    <label class="lb">שם קצר</label><input id="fName" value="${esc(f.name)}" placeholder="למשל: הבית / אתר נס ציונה">
+    <label class="lb">כתובת</label><input id="fQ" value="${esc(f.q)}" placeholder="רחוב, מספר, עיר">
+    <div class="grid2"><div><label class="lb">איש קשר</label><input id="fContact" value="${esc(f.contact)}"></div><div><label class="lb">טלפון</label><input id="fPhone" type="tel" inputmode="tel" value="${esc(f.phone)}"></div></div>
+    <label class="lb">קוד שער / כניסה</label><input id="fGate" value="${esc(f.gate)}">
+    <label class="lb">הערות</label><input id="fNotes" value="${esc(f.notes)}" placeholder="קומה, חניה, שעות...">
+    <label style="display:flex;align-items:center;gap:10px;font-size:16px;margin:4px 2px 14px"><input id="fPin" type="checkbox" ${f.pin?'checked':''} style="width:24px;min-height:24px;margin:0"> ★ להציג במצב נהיגה</label>
+    <button class="btn primary full" onclick="saveFav('${id||''}')">שמור</button>
+    ${id?`<button class="btn full ghost danger" style="margin-top:8px" onclick="delFav('${id}')">מחק יעד</button>`:''}`);
+  setTimeout(()=>$(f.name?'fQ':'fName').focus(),200);
+}
+function saveFav(id){
+  const v={name:$('fName').value.trim(),q:$('fQ').value.trim(),contact:$('fContact').value.trim(),phone:$('fPhone').value.trim(),gate:$('fGate').value.trim(),notes:$('fNotes').value.trim(),pin:$('fPin').checked};
+  if(!v.q){toast('צריך כתובת');return}if(!v.name)v.name=v.q.split(',')[0];
+  const a=favs();if(id){const i=a.findIndex(x=>x.id===id);if(i>-1){if(a[i].q!==v.q){delete a[i].lat;delete a[i].lon}a[i]={...a[i],...v}}}else a.push({id:uid(),...v});
+  saveFavs(a);renderFavs();renderSiri();closeSheet();toast('היעד נשמר');
+}
+function delFav(id){if(!confirm('למחוק את היעד?'))return;saveFavs(favs().filter(f=>f.id!==id));renderFavs();renderSiri();closeSheet()}
+
+/* ================= אני בדרך ================= */
+function waPhone(p){p=String(p||'').replace(/\D/g,'');if(p.startsWith('0'))p='972'+p.slice(1);return p}
+function onMyWayPick(){
+  const a=favs(),last=read('dms_lastdest',null);
+  if(!a.length&&!last){onMyWay(null);return}
+  const opts=[...(last?[{id:'__last',name:last.name,sub:'היעד האחרון'}]:[]),...a.filter(f=>!last||f.q!==last.q).map(f=>({id:f.id,name:f.name,sub:f.contact||f.q}))];
+  openSheet(`<h3>אני בדרך — לאן?</h3><div style="height:10px"></div><div class="list">${opts.map(o=>`<button class="item" style="text-align:right;color:inherit" onclick="closeSheet();onMyWay(${o.id==='__last'?"read('dms_lastdest',null)":`favById('${o.id}')`})"><div class="txt"><b>${esc(o.name)}</b><small>${esc(o.sub)}</small></div><svg width="22" height="22" style="color:#25d366"><use href="#i-chat"/></svg></button>`).join('')}
+    <button class="item" style="text-align:right;color:inherit" onclick="closeSheet();onMyWay(null)"><div class="txt"><b>בלי יעד</b><small>רק "אני בדרך" עם זמן משוער ידני</small></div></button></div>`);
+}
+async function onMyWay(dest){
+  openSheet(`<h3>אני בדרך${dest?' — '+esc(dest.name):''}</h3><div class="status" id="owStatus">${dest?'מחשב זמן הגעה משוער...':''}</div>
+    <textarea id="owText" style="margin-top:8px"></textarea>
+    <label class="lb">טלפון (לא חובה — בלי מספר תבחר איש קשר בוואטסאפ)</label><input id="owPhone" type="tel" inputmode="tel" value="${esc(dest&&dest.phone||'')}">
+    <button class="btn primary full" style="background:#25d366;color:#04210f" onclick="sendOw()"><svg><use href="#i-chat"/></svg>שלח בוואטסאפ</button>`);
+  let txt='היי, אני בדרך'+(dest?` ל${dest.name}`:'')+'.';
+  $('owText').value=txt+' אגיע בקרוב.';
+  if(!dest)return;
+  try{
+    const p=await getPosition(),me={lat:p.coords.latitude,lon:p.coords.longitude};
+    let to=dest.lat!=null?{lat:dest.lat,lon:dest.lon}:await geocode(dest.q);
+    if(dest.id){const a=favs(),i=a.findIndex(x=>x.id===dest.id);if(i>-1){a[i].lat=to.lat;a[i].lon=to.lon;saveFavs(a)}}
+    const rt=await route(me,to),min=Math.max(5,Math.round(rt.min*1.2/5)*5),eta=new Date(Date.now()+min*6e4);
+    $('owText').value=`${txt} אגיע בעוד כ-${min} דקות (בערך ב-${hm(eta)}).`;
+    setStatus('owStatus',`${rt.km.toFixed(1)} ק״מ · זמן משוער בלי פקקים + מרווח. אפשר לערוך.`);
+  }catch(e){setStatus('owStatus',e&&e.code?geoError(e):'לא הצלחנו לחשב זמן — כתוב בעצמך כמה דקות.',true)}
+}
+function sendOw(){const t=$('owText').value.trim(),p=waPhone($('owPhone').value);closeSheet();location.href=`https://wa.me/${p}?text=${encodeURIComponent(t)}`}
+
+/* ================= יומן נסיעות ================= */
+let watchId=null,wakeLock=null;
+function trips(){return read('dms_trips',[])}
+function activeTrip(){return read('dms_trip',null)}
+async function toggleTrip(){activeTrip()?await stopTrip():await startTrip()}
+async function startTrip(){
+  setStatus('tripStatus','מאתר מיקום...');
+  try{
+    const p=await getPosition(),c=p.coords;
+    const t={id:uid(),startT:Date.now(),start:{lat:c.latitude,lon:c.longitude},gpsKm:0,last:{lat:c.latitude,lon:c.longitude,t:Date.now()},gap:false,dest:''};
+    write('dms_trip',t);startWatch();keepAwake(true);
+    setStatus('tripStatus','הנסיעה התחילה. נסיעה טובה!');toast('הנסיעה התחילה');
+    placeName(c.latitude,c.longitude).then(n=>{const x=activeTrip();if(x&&x.id===t.id){x.startPlace=n;write('dms_trip',x)}});
+  }catch(e){setStatus('tripStatus',geoError(e),true)}
+  renderTripState();
+}
+function startWatch(){
+  if(watchId!=null||!navigator.geolocation)return;
+  watchId=navigator.geolocation.watchPosition(p=>{
+    const t=activeTrip();if(!t)return stopWatch();const c=p.coords,now=Date.now();
+    write('dms_lastpos',{lat:+c.latitude.toFixed(3),lon:+c.longitude.toFixed(3)});
+    if(c.speed!=null&&c.speed>=0)$('dSub').dataset.speed=Math.round(c.speed*3.6);
+    if(c.accuracy>60)return;
+    if(now-t.last.t>120000)t.gap=true;
+    const d=distKm(t.last.lat,t.last.lon,c.latitude,c.longitude);
+    if(d>0.02){t.gpsKm+=d;t.last={lat:c.latitude,lon:c.longitude,t:now}}else t.last.t=now;
+    write('dms_trip',t);renderTripState();
+  },()=>{},{enableHighAccuracy:true,maximumAge:5000,timeout:20000});
+}
+function stopWatch(){if(watchId!=null){navigator.geolocation.clearWatch(watchId);watchId=null}}
+async function stopTrip(){
+  const t=activeTrip();if(!t)return;setStatus('tripStatus','מסיים ומחשב מרחק...');
+  let end=null;try{const p=await getPosition();end={lat:p.coords.latitude,lon:p.coords.longitude}}catch{}
+  stopWatch();keepAwake(false);
+  const rec={id:t.id,startT:t.startT,endT:Date.now(),from:t.startPlace||'',to:'',dest:t.dest||'',km:t.gpsKm,src:'GPS',notes:''};
+  if(end){
+    if(t.last&&distKm(t.last.lat,t.last.lon,end.lat,end.lon)>0.3)t.gap=true;
+    rec.to=await placeName(end.lat,end.lon);
+    if(!rec.from)rec.from=await placeName(t.start.lat,t.start.lon);
+    if(t.gap||t.gpsKm<0.3){try{const rt=await route(t.start,end);if(rt.km>t.gpsKm){rec.km=rt.km;rec.src='מסלול'}}catch{}}
+    if(t.gpsKm<0.3&&rec.src==='GPS'){rec.km=distKm(t.start.lat,t.start.lon,end.lat,end.lon)*1.25;rec.src='קו אווירי'}
+  }
+  rec.km=Math.round(rec.km*10)/10;
+  const a=trips();a.unshift(rec);write('dms_trips',a);localStorage.removeItem('dms_trip');
+  setStatus('tripStatus',`הנסיעה נשמרה: ${rec.km} ק״מ (${rec.src}).`);toast(`נסיעה נשמרה · ${rec.km} ק״מ`);
+  renderTripState();renderTrips();renderSummary();
+}
+function tripMins(r){return Math.max(0,Math.round(((r.endT||Date.now())-r.startT)/6e4))}
+function renderTripState(){
+  const t=activeTrip(),on=!!t;
+  $('tripBanner').classList.toggle('hidden',!on);$('tileTrip').textContent=on?'סיים נסיעה':'התחל נסיעה';
+  $('tripBtn').innerHTML=on?'<svg><use href="#i-stop"/></svg>סיים נסיעה':'<svg><use href="#i-play"/></svg>התחל נסיעה';
+  $('tripBtn').classList.toggle('primary',!on);
+  if(on){const txt=`נסיעה פעילה · ${tripMins(t)} דק׳ · ${t.gpsKm.toFixed(1)} ק״מ${t.dest?' · '+t.dest:''}`;$('tripBannerText').textContent=txt;
+    $('tripLive').innerHTML=`<div class="stats" style="margin-bottom:12px"><div><b>${tripMins(t)}</b>דקות</div><div><b>${t.gpsKm.toFixed(1)}</b>ק״מ (GPS)</div><div><b>${hm(new Date(t.startT))}</b>יציאה</div></div>`}
+  else $('tripLive').innerHTML='';
+  if($('drive').classList.contains('on'))renderDrive();
+}
+function renderTrips(){
+  const m=$('tripMonth').value||isoDay(new Date()).slice(0,7);
+  const all=trips(),list=all.filter(r=>isoDay(new Date(r.startT)).startsWith(m));
+  $('mTrips').textContent=list.length;$('mKm').textContent=Math.round(list.reduce((s,r)=>s+(+r.km||0),0));
+  $('mHrs').textContent=(list.reduce((s,r)=>s+tripMins(r),0)/60).toFixed(1);
+  $('tripList').innerHTML=list.length?list.map(r=>{const d=new Date(r.startT);
+    return`<div class="item" onclick="editTrip('${r.id}')" style="cursor:pointer"><div class="txt"><b>${esc(r.dest||r.to||'נסיעה')}</b><small>${dmy(d)} · <span dir="ltr">${hm(d)}–${hm(new Date(r.endT))}</span> · ${tripMins(r)} דק׳</small><small>${esc([r.from,r.to].filter(Boolean).join(' ← '))}</small></div><div class="km">${(+r.km).toFixed(1)}<small style="display:inline;font-size:12px"> ק״מ</small></div></div>`}).join('')
+  :'<div class="empty">אין נסיעות בחודש הזה.</div>';
+}
+function editTrip(id){
+  const r=trips().find(x=>x.id===id);if(!r)return;const d=new Date(r.startT);
+  openSheet(`<h3>עריכת נסיעה</h3><div class="muted" style="margin-bottom:12px">${dmy(d)} · <span dir="ltr">${hm(d)}–${hm(new Date(r.endT))}</span> · נמדד לפי ${esc(r.src)}</div>
+    <label class="lb">יעד / מטרת הנסיעה</label><input id="tDest" value="${esc(r.dest)}">
+    <div class="grid2"><div><label class="lb">מ-</label><input id="tFrom" value="${esc(r.from)}"></div><div><label class="lb">אל</label><input id="tTo" value="${esc(r.to)}"></div></div>
+    <label class="lb">ק״מ</label><input id="tKm" type="number" inputmode="decimal" step="0.1" value="${r.km}">
+    <label class="lb">הערות</label><input id="tNotes" value="${esc(r.notes)}">
+    <button class="btn primary full" onclick="saveTrip('${id}')">שמור</button>
+    <button class="btn full ghost danger" style="margin-top:8px" onclick="delTrip('${id}')">מחק נסיעה</button>`);
+}
+function saveTrip(id){const a=trips(),i=a.findIndex(x=>x.id===id);if(i<0)return;
+  const km=parseFloat($('tKm').value);a[i]={...a[i],dest:$('tDest').value.trim(),from:$('tFrom').value.trim(),to:$('tTo').value.trim(),notes:$('tNotes').value.trim()};
+  if(!isNaN(km)&&km!==a[i].km){a[i].km=Math.round(km*10)/10;a[i].src='ידני'}
+  write('dms_trips',a);closeSheet();renderTrips();renderSummary()}
+function delTrip(id){if(!confirm('למחוק את הנסיעה?'))return;write('dms_trips',trips().filter(x=>x.id!==id));closeSheet();renderTrips();renderSummary()}
+function addManualTrip(){
+  const now=new Date();
+  openSheet(`<h3>נסיעה ידנית</h3><div style="height:10px"></div>
+    <div class="grid2"><div><label class="lb">תאריך</label><input id="mDate" type="date" value="${isoDay(now)}"></div><div><label class="lb">ק״מ</label><input id="mKm" type="number" inputmode="decimal" step="0.1"></div></div>
+    <div class="grid2"><div><label class="lb">יציאה</label><input id="mStart" type="time" value="08:00"></div><div><label class="lb">הגעה</label><input id="mEnd" type="time" value="09:00"></div></div>
+    <label class="lb">יעד / מטרה</label><input id="mDest">
+    <button class="btn primary full" onclick="saveManualTrip()">הוסף</button>`);
+}
+function saveManualTrip(){
+  const km=parseFloat($('mKm').value),d=$('mDate').value;if(!d||isNaN(km)){toast('צריך תאריך וק״מ');return}
+  const mk=t=>{const[y,m,dd]=d.split('-').map(Number),[h,mi]=(t||'00:00').split(':').map(Number);return new Date(y,m-1,dd,h,mi).getTime()};
+  const a=trips();a.push({id:uid(),startT:mk($('mStart').value),endT:mk($('mEnd').value),from:'',to:'',dest:$('mDest').value.trim(),km:Math.round(km*10)/10,src:'ידני',notes:''});
+  a.sort((x,y)=>y.startT-x.startT);write('dms_trips',a);closeSheet();renderTrips();renderSummary();
+}
+function exportTrips(){
+  const m=$('tripMonth').value||isoDay(new Date()).slice(0,7),list=trips().filter(r=>isoDay(new Date(r.startT)).startsWith(m)).sort((a,b)=>a.startT-b.startT);
+  if(!list.length){toast('אין נסיעות לייצא בחודש הזה');return}
+  const q=v=>'"'+String(v??'').replace(/"/g,'""')+'"';
+  const rows=[['תאריך','יום','יציאה','הגעה','משך (דק׳)','מ-','אל','יעד / מטרה','ק״מ','מקור מדידה','הערות']];
+  list.forEach(r=>{const s=new Date(r.startT);rows.push([`${pad(s.getDate())}/${pad(s.getMonth()+1)}/${s.getFullYear()}`,HE_DAYS[s.getDay()],hm(s),hm(new Date(r.endT)),tripMins(r),r.from,r.to,r.dest,(+r.km).toFixed(1),r.src,r.notes])});
+  rows.push([],['סה״כ','','','',list.reduce((s,r)=>s+tripMins(r),0),'','','',list.reduce((s,r)=>s+(+r.km||0),0).toFixed(1)]);
+  download('\ufeff'+rows.map(r=>r.map(q).join(',')).join('\r\n'),`nesiot-${m}.csv`,'text/csv;charset=utf-8');
+}
+function download(content,name,type){const b=new Blob([content],{type}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}
+async function keepAwake(on){
+  try{if(on&&'wakeLock'in navigator&&document.visibilityState==='visible'){if(!wakeLock)wakeLock=await navigator.wakeLock.request('screen');wakeLock.addEventListener?.('release',()=>wakeLock=null)}
+    else if(!on&&wakeLock&&!$('drive').classList.contains('on')){await wakeLock.release();wakeLock=null}}catch{}
+}
+
+/* ================= סיכום יום ================= */
+function renderSummary(){
+  const today=isoDay(new Date()),list=trips().filter(r=>isoDay(new Date(r.startT))===today);
+  $('sTrips').textContent=list.length;$('sKm').textContent=list.reduce((s,r)=>s+(+r.km||0),0).toFixed(1).replace(/\.0$/,'');$('sMin').textContent=list.reduce((s,r)=>s+tripMins(r),0);
+  const tm=new Date();tm.setDate(tm.getDate()+1);const tomorrow=rems().filter(r=>r.date===isoDay(tm)).length;
+  const places=[...new Set(list.map(r=>r.dest||r.to).filter(Boolean))].slice(0,3);
+  const songs=read('dms_songs',[]).filter(s=>isoDay(new Date(s.at))===today).length;
+  const parts=[];if(places.length)parts.push('היית ב: '+places.join(', '));if(tomorrow)parts.push(`מחר: ${tomorrow===1?'תזכורת אחת':tomorrow+' תזכורות'}`);if(songs)parts.push(`${songs} שירים זוהו`);
+  $('sMore').textContent=parts.join(' · ')||(list.length?'':'עוד לא נרשמו נסיעות היום. לחץ "התחל נסיעה" כשאתה יוצא.');
+}
+
+/* ================= חניה ================= */
+function renderPark(){
+  const p=read('dms_park',null);
+  if(!p){$('parkInfo').innerHTML='<div class="empty" style="margin-bottom:12px">לא נשמרה חניה. כשאתה מחנה — לחץ "חניתי כאן".</div>';return}
+  const d=new Date(p.t),mins=Math.round((Date.now()-p.t)/6e4),ago=mins<60?`לפני ${mins} דק׳`:mins<1440?`לפני ${Math.floor(mins/60)} שע׳`:`${dmy(d)}`;
+  $('parkInfo').innerHTML=`${p.photo?`<img class="park-photo" src="${p.photo}" alt="תמונת החניה">`:''}
+    <div class="info-line"><span>מתי</span><b>${hm(d)} · ${ago}</b></div>${p.place?`<div class="info-line"><span>איפה</span><b>${esc(p.place)}</b></div>`:''}${p.note?`<div class="info-line"><span>הערה</span><b>${esc(p.note)}</b></div>`:''}
+    <div class="grid2" style="margin:12px 0"><a class="btn primary" href="https://maps.apple.com/?daddr=${p.lat},${p.lon}&dirflg=w"><svg><use href="#i-nav"/></svg>הליכה לרכב</a><a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=${p.lat},${p.lon}&travelmode=walking">Google Maps</a></div>
+    <button class="btn full ghost danger" style="margin-bottom:12px" onclick="if(confirm('למחוק את החניה?')){localStorage.removeItem('dms_park');renderPark()}">מחק חניה</button>`;
+  $('parkNote').value=p.note||'';
+}
+async function savePark(){
+  setStatus('parkStatus','שומר מיקום...');
+  try{const pos=await getPosition(),c=pos.coords,old=read('dms_park',null);
+    const p={lat:+c.latitude.toFixed(6),lon:+c.longitude.toFixed(6),t:Date.now(),note:$('parkNote').value.trim(),photo:old&&Date.now()-old.t<600000?old.photo:''};
+    write('dms_park',p);setStatus('parkStatus',`החניה נשמרה (דיוק ~${Math.round(c.accuracy)} מ׳).`);renderPark();
+    placeName(p.lat,p.lon).then(n=>{const x=read('dms_park',null);if(x&&x.t===p.t&&n){x.place=n;write('dms_park',x);renderPark()}});
+  }catch(e){setStatus('parkStatus',geoError(e),true)}
+}
+function parkPhoto(inp){
+  const f=inp.files&&inp.files[0];if(!f)return;const img=new Image(),u=URL.createObjectURL(f);
+  img.onload=()=>{const max=900,s=Math.min(1,max/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=img.width*s;c.height=img.height*s;c.getContext('2d').drawImage(img,0,0,c.width,c.height);URL.revokeObjectURL(u);
+    const data=c.toDataURL('image/jpeg',.6),p=read('dms_park',null);
+    if(p&&Date.now()-p.t<6*3600e3){p.photo=data;write('dms_park',p);renderPark();setStatus('parkStatus','התמונה נוספה לחניה.')}
+    else{write('dms_park',{lat:null,lon:null,t:Date.now(),photo:data,note:$('parkNote').value.trim()});setStatus('parkStatus','התמונה נשמרה. לחץ "חניתי כאן" כדי להוסיף מיקום.');savePark()}
+    inp.value=''};
+  img.src=u;
+}
+
+/* ================= מזג אוויר ================= */
 let wxLoaded=false;
 async function loadWeather(){
   setStatus('wxStatus','מביא תחזית...');
@@ -374,127 +753,100 @@ async function loadWeather(){
     const p=await getPosition(),lat=p.coords.latitude.toFixed(3),lon=p.coords.longitude.toFixed(3);
     const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${lat}&longitude=${lon}&current=temperature_2m,relative_humidity_2m,apparent_temperature,weather_code,wind_speed_10m&hourly=temperature_2m,weather_code,precipitation_probability&daily=precipitation_probability_max,temperature_2m_max,temperature_2m_min&forecast_days=2&timezone=auto`,{cache:'no-store'});
     if(!r.ok)throw new Error('שירות מזג האוויר לא זמין כרגע');
-    const d=await r.json(),c=d.current;
-    const nowIdx=Math.max(0,d.hourly.time.findIndex(t=>t>=c.time.slice(0,13)+':00'));
-    const hrs=d.hourly.time.slice(nowIdx+1,nowIdx+9).map((t,k)=>{const i=nowIdx+1+k;return `<div><b>${t.slice(11,16)}</b><span>${wxIcon(d.hourly.weather_code[i])}</span>${Math.round(d.hourly.temperature_2m[i])}°<br>☂ ${d.hourly.precipitation_probability[i]??0}%</div>`}).join('');
+    const d=await r.json(),c=d.current,ni=Math.max(0,d.hourly.time.findIndex(t=>t>=c.time.slice(0,13)+':00'));
+    const hrs=d.hourly.time.slice(ni+1,ni+9).map((t,k)=>{const i=ni+1+k;return`<div><b>${t.slice(11,16)}</b><span>${wxIcon(d.hourly.weather_code[i])}</span>${Math.round(d.hourly.temperature_2m[i])}°<br>☂ ${d.hourly.precipitation_probability[i]??0}%</div>`}).join('');
     $('wxResult').innerHTML=`<div class="wx-now"><div class="wx-ico">${wxIcon(c.weather_code)}</div><div><div class="wx-temp">${Math.round(c.temperature_2m)}°</div><div class="wx-desc">${wxText(c.weather_code)}</div></div></div>
-      <div class="wx-meta"><div>מרגיש כמו<b>${Math.round(c.apparent_temperature)}°</b></div><div>רוח<b>${Math.round(c.wind_speed_10m)}</b>קמ״ש</div><div>גשם היום<b>${d.daily.precipitation_probability_max[0]??0}%</b></div></div>
-      <div class="wx-meta"><div>מקסימום<b>${Math.round(d.daily.temperature_2m_max[0])}°</b></div><div>מינימום<b>${Math.round(d.daily.temperature_2m_min[0])}°</b></div><div>לחות<b>${c.relative_humidity_2m}%</b></div></div>
+      <div class="stats" style="margin-top:14px"><div><b>${Math.round(c.apparent_temperature)}°</b>מרגיש כמו</div><div><b>${Math.round(c.wind_speed_10m)}</b>רוח קמ״ש</div><div><b>${d.daily.precipitation_probability_max[0]??0}%</b>גשם היום</div></div>
+      <div class="stats" style="margin-top:8px"><div><b>${Math.round(d.daily.temperature_2m_max[0])}°</b>מקסימום</div><div><b>${Math.round(d.daily.temperature_2m_min[0])}°</b>מינימום</div><div><b>${c.relative_humidity_2m}%</b>לחות</div></div>
       <div class="hours">${hrs}</div>`;
-    wxLoaded=true;const t=new Date();setStatus('wxStatus',`עודכן ב-${pad(t.getHours())}:${pad(t.getMinutes())} · מקור: Open-Meteo`);
+    wxLoaded=true;setStatus('wxStatus',`עודכן ב-${hm(new Date())} · מקור: Open-Meteo`);
   }catch(e){setStatus('wxStatus',geoError(e),true)}
 }
 function wxText(c){if(c===0)return'בהיר';if(c<=2)return'מעונן חלקית';if(c===3)return'מעונן';if(c<=48)return'ערפל';if(c<=57)return'טפטוף';if(c<=67)return'גשם';if(c<=77)return'שלג';if(c<=82)return'ממטרים';if(c<=86)return'שלג';return'סופות רעמים'}
 function wxIcon(c){if(c===0)return'☀️';if(c<=2)return'🌤️';if(c===3)return'☁️';if(c<=48)return'🌫️';if(c<=67)return'🌧️';if(c<=77)return'❄️';if(c<=82)return'🌦️';if(c<=86)return'❄️';return'⛈️'}
 
-/* ---------- עצירות ---------- */
+/* ================= עצירות ================= */
 const OVERPASS=['https://overpass-api.de/api/interpreter','https://overpass.kumi.systems/api/interpreter'];
-function distKm(a,b,c,d){const R=6371,r=Math.PI/180,x=(c-a)*r,y=(d-b)*r,h=Math.sin(x/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin(y/2)**2;return 2*R*Math.asin(Math.sqrt(h))}
 async function findPlaces(){
   setStatus('placesStatus','מחפש בקרבתך...');$('placesResult').innerHTML='';
   try{
     const p=await getPosition(),lat=p.coords.latitude,lon=p.coords.longitude,tag='amenity='+$('placeType').value;
     const q=`[out:json][timeout:20];(node(around:5000,${lat},${lon})[${tag}];way(around:5000,${lat},${lon})[${tag}];);out center tags 40;`;
-    let d=null;
-    for(const url of OVERPASS){try{const r=await fetch(url,{method:'POST',body:'data='+encodeURIComponent(q),headers:{'Content-Type':'application/x-www-form-urlencoded'}});if(r.ok){d=await r.json();break}}catch{}}
+    let d=null;for(const url of OVERPASS){try{const r=await fetch(url,{method:'POST',body:'data='+encodeURIComponent(q),headers:{'Content-Type':'application/x-www-form-urlencoded'}});if(r.ok){d=await r.json();break}}catch{}}
     if(!d)throw new Error('חיפוש המקומות לא זמין כרגע. נסה שוב בעוד דקה.');
     const els=(d.elements||[]).map(e=>{const la=e.lat??e.center?.lat,lo=e.lon??e.center?.lon;return{t:e.tags||{},la,lo,km:distKm(lat,lon,la,lo)}}).filter(e=>e.la!=null).sort((a,b)=>a.km-b.km).slice(0,15);
     if(!els.length){setStatus('placesStatus','לא נמצאו מקומות ברדיוס 5 ק״מ. נסה סוג מקום אחר.');return}
-    $('placesResult').innerHTML=els.map(e=>{const name=e.t['name:he']||e.t.name||'מקום ללא שם',addr=[e.t['addr:street'],e.t['addr:housenumber']].filter(Boolean).join(' ');const km=e.km<1?Math.round(e.km*1000)+' מ׳':e.km.toFixed(1)+' ק״מ';
-      return `<div class="item"><div class="txt"><b>${esc(name)}</b><small>${km}${addr?' · '+esc(addr):''}</small></div><div class="acts"><button class="btn sm primary" onclick="routeTo(${e.la},${e.lo})">נווט</button></div></div>`}).join('');
-    setStatus('placesStatus',`${els.length} מקומות, מהקרוב לרחוק · נתונים מ-OpenStreetMap`);
+    $('placesResult').innerHTML=els.map(e=>{const name=e.t['name:he']||e.t.name||'מקום ללא שם',addr=[e.t['addr:street'],e.t['addr:housenumber']].filter(Boolean).join(' '),km=e.km<1?Math.round(e.km*1000)+' מ׳':e.km.toFixed(1)+' ק״מ';
+      return`<div class="item"><div class="txt"><b>${esc(name)}</b><small>${km}${addr?' · '+esc(addr):''}</small></div><div class="acts"><button class="btn sm primary" onclick="navigateTo({name:'${esc(name).replace(/'/g,'')}',lat:${e.la},lon:${e.lo}})">נווט</button></div></div>`}).join('');
+    setStatus('placesStatus',`${els.length} מקומות, מהקרוב לרחוק · OpenStreetMap`);
   }catch(e){setStatus('placesStatus',geoError(e),true)}
 }
 
-/* ---------- זיהוי שירים (קיצור iOS, חינם) ---------- */
+/* ================= זיהוי שירים ================= */
 const DEFAULT_SC='זהה שיר';
 function scName(){return read('dms_sc',DEFAULT_SC)}
 function saveScName(){const v=$('scName').value.trim()||DEFAULT_SC;write('dms_sc',v);$('scName').value=v;toast('שם הקיצור נשמר')}
-function recognizeSong(){
-  const back=location.origin+location.pathname+'?from=song#music';
-  const url=`shortcuts://x-callback-url/run-shortcut?name=${encodeURIComponent(scName())}&x-success=${encodeURIComponent(back)}&x-error=${encodeURIComponent(location.origin+location.pathname+'?from=song-error#music')}`;
-  setStatus('songStatus','פותח את הקיצור "'+scName()+'"... השמע את השיר לטלפון.');
-  location.href=url;
-  setTimeout(()=>{if(document.visibilityState==='visible'){setStatus('songStatus','אם לא קרה כלום — כנראה שהקיצור עוד לא הוגדר. ההוראות למטה.',true);$('setupBox').open=true}},2500);
+function recognizeSong(fromDrive){
+  const url=`shortcuts://x-callback-url/run-shortcut?name=${encodeURIComponent(scName())}&x-success=${encodeURIComponent(BASE+'?from=song#music')}&x-error=${encodeURIComponent(BASE+'?from=song-error#music')}`;
+  setStatus('songStatus','פותח את הקיצור "'+scName()+'"...');location.href=url;
+  if(!fromDrive)setTimeout(()=>{if(document.visibilityState==='visible'){setStatus('songStatus','אם לא קרה כלום — בדוק שהקיצור קיים ושהשם שלו זהה לשם בהגדרות למטה.',true);$('setupBox').open=true}},2500);
 }
 function saveSong(text,src){
   text=String(text||'').trim().replace(/\s+/g,' ');if(!text||text.length>200)return false;
   const a=read('dms_songs',[]);if(a[0]&&a[0].v===text)return true;
   a.unshift({v:text,at:Date.now()});write('dms_songs',a.slice(0,100));
   $('songNow').textContent='🎵 '+text;$('songNow').classList.remove('hidden');
-  setStatus('songStatus',src==='clip'?'השיר נשמר מהלוח.':'השיר זוהה ונשמר.');renderSongs();return true;
+  setStatus('songStatus',src==='clip'?'השיר נשמר מהלוח.':'השיר זוהה ונשמר.');renderSongs();renderSummary();return true;
 }
-async function pasteSong(){
-  try{const t=await navigator.clipboard.readText();if(!saveSong(t,'clip'))setStatus('songStatus','הלוח ריק או לא מכיל שם שיר.',true)}
-  catch{setStatus('songStatus','לא ניתן לקרוא מהלוח. אשר את "הדבק" כשהאייפון שואל.',true)}
-}
+async function pasteSong(){try{const t=await navigator.clipboard.readText();if(!saveSong(t,'clip'))setStatus('songStatus','הלוח ריק או לא מכיל שם שיר.',true)}catch{setStatus('songStatus','לא ניתן לקרוא מהלוח. אשר "הדבק" כשהאייפון שואל.',true)}}
 function renderSongs(){
   const a=read('dms_songs',[]);
-  $('songList').innerHTML=a.length?a.map((s,i)=>{const q=encodeURIComponent(s.v);return `<div class="item"><div class="txt">${esc(s.v)}<small>${fmtStamp(s.at)}</small></div><div class="acts"><a class="btn sm" href="https://music.youtube.com/search?q=${q}" target="_blank" rel="noopener" aria-label="חפש ביוטיוב">▶</a><button class="btn sm icon" onclick="delItem('dms_songs',${i},renderSongs)" aria-label="מחק">✕</button></div></div>`}).join('')
+  $('songList').innerHTML=a.length?a.map((s,i)=>`<div class="item"><div class="txt">${esc(s.v)}<small>${dmy(new Date(s.at))} ${hm(new Date(s.at))}</small></div><div class="acts"><a class="btn sm" href="https://music.youtube.com/search?q=${encodeURIComponent(s.v)}" target="_blank" rel="noopener" aria-label="האזן">▶</a><button class="btn sm icon" onclick="delItem('dms_songs',${i},renderSongs)" aria-label="מחק">✕</button></div></div>`).join('')
   :'<div class="empty">שירים שתזהה יופיעו כאן.</div>';
 }
-function handleReturnParams(){
-  const u=new URL(location.href),from=u.searchParams.get('from');
-  if(from==='song'){const r=u.searchParams.get('result');if(!saveSong(r))setStatus('songStatus','הקיצור הסתיים. אם השיר לא נשמר — לחץ "שמור שיר שזוהה מהלוח".')}
-  if(from==='song-error')setStatus('songStatus','הקיצור לא הצליח לזהות את השיר. נסה שוב כשהמוזיקה חזקה יותר.',true);
-  if(from){u.search='';history.replaceState(null,'',u.pathname+u.hash)}
-}
 
-/* ---------- תזכורות + יומן ---------- */
+/* ================= תזכורות ================= */
 function rems(){return read('dms_reminders',[])}
 function remWhen(r){if(!r.date)return null;const[y,m,d]=r.date.split('-').map(Number);if(r.time){const[h,mi]=r.time.split(':').map(Number);return new Date(y,m-1,d,h,mi)}return new Date(y,m-1,d,23,59)}
-function remState(r){const w=remWhen(r);if(!w)return'';const now=new Date();if(w<now)return'late';const t=new Date(now.getFullYear(),now.getMonth(),now.getDate()+1);return w<t?'due':''}
+function remState(r){const w=remWhen(r);if(!w)return'';const now=new Date();if(w<now)return'late';return w<new Date(now.getFullYear(),now.getMonth(),now.getDate()+1)?'due':''}
 function fmtRem(r){
-  if(!r.date)return'ללא תאריך';const w=remWhen(r),now=new Date();
-  const today=new Date(now.getFullYear(),now.getMonth(),now.getDate()),day=new Date(w.getFullYear(),w.getMonth(),w.getDate());
-  const diff=Math.round((day-today)/864e5);
-  const dayTxt=diff===0?'היום':diff===1?'מחר':diff===-1?'אתמול':`יום ${HE_DAYS[w.getDay()]} ${w.getDate()}/${w.getMonth()+1}`;
-  return dayTxt+(r.time?' ב-'+r.time:'');
+  if(!r.date)return'ללא תאריך';const w=remWhen(r),now=new Date(),diff=Math.round((new Date(w.getFullYear(),w.getMonth(),w.getDate())-new Date(now.getFullYear(),now.getMonth(),now.getDate()))/864e5);
+  return(diff===0?'היום':diff===1?'מחר':diff===-1?'אתמול':`יום ${HE_DAYS[w.getDay()]} ${dmy(w)}`)+(r.time?' ב-'+r.time:'');
 }
-function fmtStamp(ms){const d=new Date(ms);return `${d.getDate()}/${d.getMonth()+1} ${pad(d.getHours())}:${pad(d.getMinutes())}`}
 function addReminder(){
   const title=$('remTitle').value.trim(),date=$('remDate').value,time=$('remTime').value,before=+$('remBefore').value;
   if(!title){setStatus('remStatus','כתוב קודם על מה להזכיר',true);$('remTitle').focus();return}
   if(!date){setStatus('remStatus','בחר תאריך — בלעדיו היומן לא יוכל להתריע',true);return}
-  const r={id:Date.now().toString(36),title,date,time,before};
-  const a=rems();a.push(r);write('dms_reminders',a);
-  $('remTitle').value='';$('remTime').value='';
-  renderReminders();openCalendar(r);
+  const r={id:uid(),title,date,time,before};const a=rems();a.push(r);write('dms_reminders',a);
+  $('remTitle').value='';$('remTime').value='';renderReminders();openCalendar(r);
   setStatus('remStatus','נשמר. באייפון לחץ "הוסף ליומן" במסך שנפתח.');
 }
-function icsDate(d){return `${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`}
+function icsDate(d){return`${d.getFullYear()}${pad(d.getMonth()+1)}${pad(d.getDate())}T${pad(d.getHours())}${pad(d.getMinutes())}00`}
 function icsEsc(s){return String(s).replace(/\\/g,'\\\\').replace(/;/g,'\\;').replace(/,/g,'\\,').replace(/\n/g,'\\n')}
+function nextDay(date){const[y,m,d]=date.split('-').map(Number),n=new Date(y,m-1,d+1);return`${n.getFullYear()}${pad(n.getMonth()+1)}${pad(n.getDate())}`}
 function buildIcs(r){
-  const now=new Date();
-  const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//HaDerechSheli//HE','CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VEVENT',
-    'UID:'+r.id+'@haderech-sheli','DTSTAMP:'+now.toISOString().replace(/[-:]/g,'').slice(0,15)+'Z','SUMMARY:'+icsEsc(r.title),'DESCRIPTION:'+icsEsc('תזכורת מ"הדרך שלי"')];
-  const [y,m,d]=r.date.split('-').map(Number);
-  if(r.time){const s=remWhen(r),e=new Date(s.getTime()+30*60000);L.push('DTSTART:'+icsDate(s),'DTEND:'+icsDate(e))}
-  else{const n=new Date(y,m-1,d+1);L.push('DTSTART;VALUE=DATE:'+r.date.replace(/-/g,''),'DTEND;VALUE=DATE:'+`${n.getFullYear()}${pad(n.getMonth()+1)}${pad(n.getDate())}`)}
-  const alarm=trig=>['BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc(r.title),'TRIGGER:'+trig,'END:VALARM'];
-  L.push(...alarm(r.time?'PT0M':'PT9H')); // בלי שעה: התראה ב-09:00 באותו יום
+  const L=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//HaDerechSheli//HE','CALSCALE:GREGORIAN','METHOD:PUBLISH','BEGIN:VEVENT','UID:'+r.id+'@haderech-sheli',
+    'DTSTAMP:'+new Date().toISOString().replace(/[-:]/g,'').slice(0,15)+'Z','SUMMARY:'+icsEsc(r.title),'DESCRIPTION:'+icsEsc('תזכורת מ"הדרך שלי"')];
+  if(r.time){const s=remWhen(r);L.push('DTSTART:'+icsDate(s),'DTEND:'+icsDate(new Date(s.getTime()+30*6e4)))}
+  else L.push('DTSTART;VALUE=DATE:'+r.date.replace(/-/g,''),'DTEND;VALUE=DATE:'+nextDay(r.date));
+  const alarm=t=>['BEGIN:VALARM','ACTION:DISPLAY','DESCRIPTION:'+icsEsc(r.title),'TRIGGER:'+t,'END:VALARM'];
+  L.push(...alarm(r.time?'PT0M':'PT9H'));
   if(r.before>0&&r.time)L.push(...alarm(`-PT${r.before}M`));
-  if(r.before>=1440&&!r.time)L.push(...alarm('-PT9H')); // יום לפני ב-15:00
-  L.push('END:VEVENT','END:VCALENDAR');
-  return L.join('\r\n');
+  if(r.before>=1440&&!r.time)L.push(...alarm('-PT9H'));
+  L.push('END:VEVENT','END:VCALENDAR');return L.join('\r\n');
 }
-function openCalendar(r){
-  const blob=new Blob([buildIcs(r)],{type:'text/calendar;charset=utf-8'}),url=URL.createObjectURL(blob);
-  const a=document.createElement('a');a.href=url;a.download='tazkoret.ics';document.body.appendChild(a);a.click();a.remove();
-  setTimeout(()=>URL.revokeObjectURL(url),60000);
-}
+function openCalendar(r){download(buildIcs(r),'tazkoret.ics','text/calendar;charset=utf-8')}
 function googleCal(r){
-  let dates;if(r.time){const s=remWhen(r),e=new Date(s.getTime()+30*60000);dates=icsDate(s)+'/'+icsDate(e)}
-  else{const[y,m,d]=r.date.split('-').map(Number),n=new Date(y,m-1,d+1);dates=r.date.replace(/-/g,'')+'/'+`${n.getFullYear()}${pad(n.getMonth()+1)}${pad(n.getDate())}`}
-  window.open(`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(r.title)}&dates=${dates}&ctz=Asia/Jerusalem&details=${encodeURIComponent('תזכורת מ"הדרך שלי"')}`,'_blank','noopener');
+  const dates=r.time?(()=>{const s=remWhen(r);return icsDate(s)+'/'+icsDate(new Date(s.getTime()+30*6e4))})():r.date.replace(/-/g,'')+'/'+nextDay(r.date);
+  window.open(`https://calendar.google.com/calendar/render?action=TEMPLATE&text=${encodeURIComponent(r.title)}&dates=${dates}&ctz=Asia/Jerusalem`,'_blank','noopener');
 }
-function remById(id){return rems().find(x=>x.id===id)}
+function remAt(i){return rems()[i]}
 function renderReminders(){
   const a=rems().map((r,i)=>({...r,i})).sort((x,y)=>(remWhen(x)||Infinity)-(remWhen(y)||Infinity));
-  $('reminderList').innerHTML=a.length?a.map(r=>{const st=remState(r),pill=st==='late'?'<span class="pill late">עבר</span>':st==='due'?'<span class="pill due">בקרוב</span>':'';
-    return `<div class="item rem ${st}"><div class="txt">${esc(r.title)}${pill}<small>${esc(fmtRem(r))}</small></div><div class="acts">${r.date?`<button class="btn sm" onclick="openCalendar(remById('${r.id||''}')||rems()[${r.i}])" aria-label="הוסף ליומן האייפון">📅 ליומן</button><button class="btn sm" onclick="googleCal(remById('${r.id||''}')||rems()[${r.i}])" aria-label="הוסף ליומן גוגל">Google</button>`:''}<button class="btn sm icon" onclick="delItem('dms_reminders',${r.i},renderReminders)" aria-label="מחק">✕</button></div></div>`}).join('')
+  $('reminderList').innerHTML=a.length?a.map(r=>{const st=remState(r),pill=st==='late'?'<span class="pill late">עבר</span>':st==='due'?'<span class="pill due">היום</span>':'';
+    return`<div class="item wide ${st}"><div class="txt">${esc(r.title)}${pill}<small>${esc(fmtRem(r))}</small></div><div class="acts">${r.date?`<button class="btn sm" onclick="openCalendar(remAt(${r.i}))">📅 ליומן</button><button class="btn sm" onclick="googleCal(remAt(${r.i}))">Google</button>`:''}<button class="btn sm icon" onclick="delItem('dms_reminders',${r.i},renderReminders)" aria-label="מחק">✕</button></div></div>`}).join('')
   :'<div class="empty">אין תזכורות עדיין.</div>';
-  updateDue();
+  updateDue();renderSummary();
 }
 function updateDue(){
   const a=rems(),late=a.filter(r=>remState(r)==='late').length,due=a.filter(r=>remState(r)==='due').length;
@@ -503,28 +855,81 @@ function updateDue(){
   $('dueBanner').classList.toggle('hidden',!parts.length);$('dueText').textContent=parts.join(' · ');
 }
 
-/* ---------- תזכירים + הכתבה ---------- */
+/* ================= תזכירים ================= */
 function saveMemo(){const v=$('memoText').value.trim();if(!v){setStatus('memoStatus','אין מה לשמור',true);return}const a=read('dms_memos',[]);a.unshift({v,at:Date.now()});write('dms_memos',a);$('memoText').value='';setStatus('memoStatus','התזכיר נשמר.');renderMemos()}
-function renderMemos(){const a=read('dms_memos',[]);$('memoList').innerHTML=a.map((x,i)=>`<div class="item"><div class="txt">${esc(x.v)}<small>${typeof x.at==='number'?fmtStamp(x.at):esc(x.at)}</small></div><div class="acts"><button class="btn sm icon" onclick="delItem('dms_memos',${i},renderMemos)" aria-label="מחק">✕</button></div></div>`).join('')}
+function renderMemos(){$('memoList').innerHTML=read('dms_memos',[]).map((x,i)=>`<div class="item"><div class="txt">${esc(x.v)}<small>${typeof x.at==='number'?dmy(new Date(x.at))+' '+hm(new Date(x.at)):esc(x.at)}</small></div><div class="acts"><button class="btn sm icon" onclick="delItem('dms_memos',${i},renderMemos)" aria-label="מחק">✕</button></div></div>`).join('')}
 function delItem(key,i,render){const a=read(key,[]);a.splice(i,1);write(key,a);render()}
 function startVoice(){
   const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
-  if(!SR){$('memoText').focus();setStatus('memoStatus','לחץ על סמל המיקרופון במקלדת של האייפון כדי להכתיב.');return}
-  const rec=new SR();rec.lang='he-IL';rec.interimResults=false;rec.maxAlternatives=1;
-  setStatus('memoStatus','מקשיב... דבר עכשיו');
-  rec.onresult=e=>{const t=e.results[0][0].transcript;$('memoText').value=($('memoText').value+' '+t).trim();setStatus('memoStatus','זוהה. לחץ "שמור".')};
-  rec.onerror=e=>{$('memoText').focus();setStatus('memoStatus','ההכתבה לא עבדה כאן. אפשר להכתיב דרך המיקרופון במקלדת.',true)};
+  if(!SR){$('memoText').focus();setStatus('memoStatus','לחץ על סמל המיקרופון במקלדת כדי להכתיב.');return}
+  const rec=new SR();rec.lang='he-IL';rec.interimResults=false;setStatus('memoStatus','מקשיב... דבר עכשיו');
+  rec.onresult=e=>{$('memoText').value=($('memoText').value+' '+e.results[0][0].transcript).trim();setStatus('memoStatus','זוהה. לחץ "שמור".')};
+  rec.onerror=()=>{$('memoText').focus();setStatus('memoStatus','ההכתבה לא עבדה כאן. אפשר להכתיב דרך המיקרופון במקלדת.',true)};
   try{rec.start()}catch{setStatus('memoStatus','ההכתבה לא זמינה כרגע.',true)}
 }
 
-/* ---------- הפעלה ---------- */
-$('destination').addEventListener('keydown',e=>{if(e.key==='Enter')navigateTo(e.target.value)});
-$('scName').value=scName();
-const t0=new Date();$('remDate').value=`${t0.getFullYear()}-${pad(t0.getMonth()+1)}-${pad(t0.getDate())}`;
-setNav(navApp);renderFavs();renderSongs();renderReminders();renderMemos();tick();setInterval(tick,15000);setInterval(updateDue,60000);
-handleReturnParams();
-const startView=(location.hash||'#home').slice(1);if(['home','weather','stops','music','remind'].includes(startView))go(startView);
-document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){tick();renderReminders()}});
+/* ================= מצב נהיגה ================= */
+function openDrive(){$('drive').classList.add('on');renderDrive();keepAwake(true);if(activeTrip())startWatch()}
+function closeDrive(){$('drive').classList.remove('on');if(!activeTrip())keepAwake(false)}
+function renderDrive(){
+  const a=favs(),pinned=a.filter(f=>f.pin),list=(pinned.length?pinned:a).slice(0,2),t=activeTrip(),last=read('dms_lastdest',null);
+  const sp=$('dSub').dataset.speed;
+  $('dSub').textContent=t?`נסיעה פעילה · ${t.gpsKm.toFixed(1)} ק״מ · ${tripMins(t)} דק׳${sp?` · ${sp} קמ״ש`:''}`:'יום '+HE_DAYS[new Date().getDay()];
+  const btn=(ic,label,sub,act,hot)=>`<button class="dbtn${hot?' hot':''}" onclick="${act}"><svg><use href="#${ic}"/></svg>${esc(label)}${sub?`<small>${esc(sub)}</small>`:''}</button>`;
+  let h=list.map(f=>btn('i-nav',f.name,'נווט',`navigateTo(favById('${f.id}'))`)).join('');
+  if(list.length<2)h+=btn('i-nav','יעד אחרון',last?last.name:'אין עדיין',last?"navigateTo(read('dms_lastdest',null))":"toast('עוד לא ניווטת לשום מקום')");
+  if(list.length<1)h+=btn('i-home','הוסף יעדים','במסך הבית',"closeDrive();go('home')");
+  h+=btn(t?'i-stop':'i-play',t?'סיים נסיעה':'התחל נסיעה','',`toggleTrip()`,!!t);
+  h+=btn('i-chat','אני בדרך',last?last.name:'',last?"onMyWay(read('dms_lastdest',null));closeDrive()":"closeDrive();onMyWayPick()");
+  h+=btn('i-music','זהה שיר','',"recognizeSong(true)");
+  h+=btn('i-park','חניתי כאן','',"savePark().then(()=>{$('dStatus').textContent='החניה נשמרה ✓'})");
+  $('dGrid').innerHTML=h;
+}
+
+/* ================= פקודות סירי (קישורים עצמאיים) ================= */
+function siriLink(f){return BASE+'?nav='+encodeURIComponent(f.q)}
+function renderSiri(){
+  const a=favs();
+  $('siriList').innerHTML=a.length?a.map(f=>`<div class="item"><div class="txt"><b>${esc(f.name)}</b><small>${esc(f.q)}</small></div><div class="acts"><button class="btn sm" onclick="copySiri('${f.id}')">העתק</button></div></div>`).join('')
+  :'<div class="empty">הוסף קודם יעדים קבועים במסך הבית.</div>';
+}
+async function copySiri(id){const f=favById(id);if(!f)return;const l=siriLink(f);try{await navigator.clipboard.writeText(l);toast('הקישור הועתק — הדבק אותו בקיצור')}catch{prompt('העתק את הקישור:',l)}}
+
+/* ================= גיבוי ושחזור ================= */
+function backup(){
+  const data={app:'ha-derech-sheli',v:3,at:new Date().toISOString(),data:{}};
+  for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k.startsWith('dms_'))data.data[k]=localStorage.getItem(k)}
+  download(JSON.stringify(data),`derech-sheli-backup-${isoDay(new Date())}.json`,'application/json');
+  write('dms_lastbackup',Date.now());setStatus('bkStatus','קובץ הגיבוי נוצר. שמור אותו ב"קבצים" או ב-iCloud.');
+}
+function restore(inp){
+  const f=inp.files&&inp.files[0];if(!f)return;const rd=new FileReader();
+  rd.onload=()=>{try{const d=JSON.parse(rd.result);if(d.app!=='ha-derech-sheli'||!d.data)throw 0;
+    if(!confirm('השחזור יחליף את הנתונים הנוכחיים בנתונים מהגיבוי. להמשיך?'))return;
+    Object.entries(d.data).forEach(([k,v])=>{if(k.startsWith('dms_'))localStorage.setItem(k,v)});
+    setStatus('bkStatus','השחזור הושלם.');setTimeout(()=>location.reload(),700)}
+    catch{setStatus('bkStatus','הקובץ הזה אינו גיבוי של "הדרך שלי".',true)}inp.value=''};
+  rd.readAsText(f);
+}
+
+/* ================= קישורים נכנסים (סירי, קיצורים) ================= */
+function handleParams(){
+  const u=new URL(location.href),from=u.searchParams.get('from'),nav=u.searchParams.get('nav');
+  if(nav){u.search='';history.replaceState(null,'',u.pathname+'#home');navigateTo({q:nav});return}
+  if(from==='song'){if(!saveSong(u.searchParams.get('result')))setStatus('songStatus','הקיצור הסתיים. אם השיר לא נשמר — לחץ "שמור שיר שזוהה מהלוח".')}
+  if(from==='song-error')setStatus('songStatus','הקיצור לא זיהה את השיר. נסה שוב כשהמוזיקה חזקה יותר.',true);
+  if(from){u.search='';history.replaceState(null,'',u.pathname+u.hash)}
+}
+
+/* ================= הפעלה ================= */
+$('destination').addEventListener('keydown',e=>{if(e.key==='Enter')navigateTo({q:e.target.value})});
+$('scName').value=scName();$('remDate').value=isoDay(new Date());$('tripMonth').value=isoDay(new Date()).slice(0,7);
+applyTheme();setNav(navApp);renderFavs();renderSongs();renderReminders();renderMemos();renderTripState();renderSummary();tick();
+setInterval(()=>{tick();updateDue();if(activeTrip())renderTripState();if(themePref==='auto')applyTheme()},15000);
+handleParams();
+const sv=(location.hash||'#home').slice(1);go(VIEWS.includes(sv)?sv:'home');
+if(activeTrip())startWatch();
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){tick();renderReminders();renderTripState();applyTheme();if(activeTrip()){startWatch();keepAwake(true)}else if($('drive').classList.contains('on'))keepAwake(true)}});
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script>
 </body>
