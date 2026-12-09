@@ -1,7 +1,7 @@
 // הדרך שלי — Service Worker
 // קבצי האפליקציה: קודם רשת (כדי שעדכונים יגיעו), ובלי רשת — מהמטמון.
 // שירותים חיצוניים (מזג אוויר, מפות): לא נשמרים במטמון בכלל, כדי שהמידע תמיד יהיה עדכני.
-const CACHE='derech-sheli-v4';
+const CACHE='derech-sheli-v5';
 const CORE=['./','./index.html','./manifest.webmanifest','./icon.svg','./icon-180.png','./icon-192.png','./icon-512.png'];
 
 self.addEventListener('install',e=>{

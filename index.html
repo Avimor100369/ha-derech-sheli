@@ -126,6 +126,7 @@ label.lb{display:block;font-size:14px;color:var(--muted);margin:2px 2px 5px}
 /* תצוגת מסלול */
 #map{height:52vh;min-height:300px;border-radius:18px;border:1px solid var(--line);overflow:hidden;margin-bottom:12px;background:var(--card2);z-index:1}
 .leaflet-control-attribution{font-size:9px!important}
+#map.dark-tiles .leaflet-tile-pane{filter:invert(1) hue-rotate(180deg) brightness(.9) contrast(.9) saturate(.6)}
 .route-big{display:flex;align-items:baseline;gap:10px;flex-wrap:wrap;margin-bottom:4px}
 .route-big b{font-size:38px;font-weight:800;letter-spacing:-1px;font-variant-numeric:tabular-nums}
 .route-big span{font-size:18px;color:var(--muted)}
@@ -603,9 +604,9 @@ function loadLeaflet(){
   });return leafletP;
 }
 function setTiles(){
-  const light=document.documentElement.dataset.theme==='light',style=light?'rastertiles/voyager':'dark_all';
-  if(rTiles&&rTiles._style===style)return;if(rTiles)rMap.removeLayer(rTiles);
-  rTiles=L.tileLayer(`https://{s}.basemaps.cartocdn.com/${style}/{z}/{x}/{y}{r}.png`,{subdomains:'abcd',maxZoom:19,attribution:'© OpenStreetMap © CARTO'}).addTo(rMap);rTiles._style=style;
+  const dark=document.documentElement.dataset.theme!=='light';
+  $('map').classList.toggle('dark-tiles',dark);
+  if(!rTiles)rTiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(rMap);
 }
 async function previewRoute(dest){
   const q=(dest&&dest.q||'').trim();
@@ -627,8 +628,8 @@ async function previewRoute(dest){
     const accent=getComputedStyle(document.documentElement).getPropertyValue('--accent').trim()||'#2ee6b0';
     const line=L.geoJSON(rt.geometry,{style:{color:accent,weight:6,opacity:.95}});
     rLayer=L.layerGroup([L.geoJSON(rt.geometry,{style:{color:'#000',weight:10,opacity:.25}}),line,
-      L.circleMarker([me.lat,me.lon],{radius:9,color:'#fff',weight:3,fillColor:'#3b82f6',fillOpacity:1}),
-      L.circleMarker([to.lat,to.lon],{radius:11,color:'#fff',weight:3,fillColor:accent,fillOpacity:1})]).addTo(rMap);
+      L.circleMarker([me.lat,me.lon],{radius:9,color:'#fff',weight:3,fillColor:'#22c55e',fillOpacity:1}),
+      L.circleMarker([to.lat,to.lon],{radius:12,color:'#fff',weight:3,fillColor:'#ef4444',fillOpacity:1})]).addTo(rMap);
     rMap.fitBounds(line.getBounds(),{padding:[30,30]});
     $('routeInfo').innerHTML=`<div class="route-big"><b>${min<60?min+' דק׳':Math.floor(min/60)+':'+pad(min%60)+' שע׳'}</b><span>${km.toFixed(1)} ק״מ · הגעה ~${hm(eta)}</span></div>`;
     setStatus('routeStatus','זמן לפי כביש פנוי, בלי פקקים. Waze ייתן זמן מדויק לפי התנועה.');
