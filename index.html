@@ -420,6 +420,7 @@ nav .dot.show{display:block}
     </div>
     <div class="status" id="bkStatus"></div>
   </div>
+  <p class="muted" style="text-align:center;font-size:13px">הדרך שלי · גרסה 6</p>
 </section>
 </div>
 
@@ -603,10 +604,21 @@ function loadLeaflet(){
     const js=document.createElement('script');js.src='https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js';js.onload=res;js.onerror=()=>{leafletP=null;rej(new Error('לא הצלחנו לטעון את המפה. בדוק חיבור לאינטרנט.'))};document.head.appendChild(js);
   });return leafletP;
 }
+const TILE_SRC=[
+  ['https://tile.openstreetmap.org/{z}/{x}/{y}.png','© OpenStreetMap'],
+  ['https://server.arcgisonline.com/ArcGIS/rest/services/World_Street_Map/MapServer/tile/{z}/{y}/{x}','© Esri, OpenStreetMap'],
+  ['https://{s}.tile.openstreetmap.fr/hot/{z}/{x}/{y}.png','© OpenStreetMap France']
+];
+function useTiles(i){
+  if(rTiles)rMap.removeLayer(rTiles);const[u,a]=TILE_SRC[i];let errs=0,ok=false;
+  rTiles=L.tileLayer(u,{maxZoom:19,attribution:a,subdomains:'abc',referrerPolicy:'strict-origin-when-cross-origin'}).addTo(rMap);
+  rTiles.on('tileload',()=>{ok=true});
+  rTiles.on('tileerror',()=>{if(!ok&&++errs>=3&&i+1<TILE_SRC.length)useTiles(i+1)});
+}
 function setTiles(){
   const dark=document.documentElement.dataset.theme!=='light';
   $('map').classList.toggle('dark-tiles',dark);
-  if(!rTiles)rTiles=L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(rMap);
+  if(!rTiles)useTiles(0);
 }
 async function previewRoute(dest){
   const q=(dest&&dest.q||'').trim();
