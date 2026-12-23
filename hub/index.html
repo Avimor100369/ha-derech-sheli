@@ -1,0 +1,193 @@
+<!doctype html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>הכל באחד</title>
+<meta name="theme-color" content="#14213d">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="icon-180.png">
+<meta name="apple-mobile-web-app-title" content="הכל באחד">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Karantina:wght@700&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* רעיון: רחוב אחד מצויר שבו כל אפליקציה היא חפץ אמיתי, והשמיים הם מזג האוויר והשעה עכשיו */
+:root{color-scheme:light dark;--bg:light-dark(#fff,#10131c);--ink:light-dark(#14213d,#f1f3f9);--mute:light-dark(#56607a,#a3adc4);--line:light-dark(#dfe3ec,#2a3042);--hot:light-dark(#d23a1e,#ff8468)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,Heebo,Arial,sans-serif;overflow-x:clip;padding-bottom:calc(env(safe-area-inset-bottom,0px) + 28px)}
+h1,h2,.d{font-family:Karantina,Rubik,Arial,sans-serif;font-weight:700;line-height:1;margin:0}
+button,textarea,input{font:inherit;color:inherit}button{cursor:pointer}a{color:inherit;text-decoration:none}
+.w{max-width:1120px;margin:auto;padding-inline:18px}
+:focus-visible{outline:3px solid #ff5a3d;outline-offset:2px}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+
+.hero{position:relative;height:calc(430px + env(safe-area-inset-top,0px));background:linear-gradient(var(--s1),var(--s2) 78%);color:var(--st);overflow:hidden}
+.hero>svg{position:absolute;bottom:0;left:0;width:100%;height:430px}
+.hero .w{position:relative;padding-top:calc(env(safe-area-inset-top,0px) + 18px);display:flex;justify-content:space-between;gap:12px;pointer-events:none}
+.hero h1{font-size:46px}.hero p{margin:4px 0 0;font-weight:500}
+.hero .t{text-align:left;flex:none}.hero .t .d{font-size:72px;line-height:.8}
+.hero svg a{cursor:pointer}
+.rain{stroke:#d9ebff;stroke-width:2;opacity:.75;animation:fall .7s linear infinite}@keyframes fall{to{transform:translate(-14px,48px)}}
+.plane{animation:fly 9s ease-in-out infinite alternate}@keyframes fly{from{transform:translate(12px,5px)}to{transform:translate(-14px,-5px)}}
+</style>
+</head>
+<body>
+<header class="hero" id="hero">
+<svg viewBox="0 0 1200 430" preserveAspectRatio="xMidYMax slice">
+ <g id="stars" fill="#fff"></g>
+ <a href="/shamayim/" aria-label="שמיים, מזג אוויר"><circle id="orb" cx="560" cy="150" r="30"/><g id="clouds" fill="#fff"><path d="M590 188a19 19 0 0 1 4-37 27 27 0 0 1 51-5 22 22 0 0 1 9 42z"/><path opacity=".8" d="M250 150a19 19 0 0 1 4-37 27 27 0 0 1 51-5 22 22 0 0 1 9 42zM900 130a19 19 0 0 1 4-37 27 27 0 0 1 51-5 22 22 0 0 1 9 42z"/></g></a>
+ <path fill="var(--m2)" d="M0 330 130 230l90 70 130-110 120 120 90-60 110 50 130-140 120 120 100-70 180 120v110H0z"/>
+ <a href="https://claude.ai/artifact/1BCBM3yiSRPbn3JnFKr5Hm" target="_blank" rel="noopener" aria-label="לאן עכשיו, תכנון טיולים"><path fill="var(--m1)" d="m690 345 90-135 100 135z"/><path fill="#fff" d="m780 210-24 36 14-5 11 11 11-12 13 6z"/><path stroke="#5b3a22" stroke-width="7" d="M742 362v-84"/><path fill="#ff6a3d" d="M712 276h54l13 12-13 12h-54z"/><path fill="#fff" d="M772 306h-46l-12 10 12 10h46z"/></a>
+ <path fill="var(--g)" d="M0 345q300-30 600-8t600-6v99H0z"/>
+ <g fill="var(--b)"><path d="M60 200h74v150H60zM146 240h60v110h-60zM225 175h64v175h-64zM940 215h70v135h-70zM1022 180h62v170h-62zM1096 245h70v105h-70z"/></g>
+ <g fill="var(--win)" id="bw"></g>
+ <a href="#" data-light aria-label="אור הבית, מפסקים"><path fill="#fff4e4" d="M418 258h122v104H418z"/><path fill="#c5452c" d="m404 262 75-62 75 62z"/><path fill="#7c2a4a" d="M467 306h25v56h-25z"/><g fill="var(--lit)"><path d="M430 274h28v26h-28zM502 274h28v26h-28zM466 232h26v18h-26z"/></g><path stroke="#fff4e4" stroke-width="3" d="M444 274v26M430 287h28M516 274v26M502 287h28"/></a>
+ <a href="shopping.html" aria-label="הסל שלי, קניות"><path fill="#fff" d="M568 284h122v78H568z"/><path fill="var(--lit)" d="M578 312h60v34h-60z"/><path fill="#191714" d="M650 310h28v52h-28z"/><path fill="#ffd400" d="M562 266h134v24a11 11 0 0 1-22 0 11 11 0 0 1-22 0 11 11 0 0 1-23 0 11 11 0 0 1-22 0 11 11 0 0 1-23 0 11 11 0 0 1-22 0z"/><path fill="#191714" d="M584 266h22v24a11 11 0 0 1-22 0zM629 266h23v24a11 11 0 0 1-23 0zM674 266h22v24a11 11 0 0 1-22 0z"/><g><circle cx="590" cy="338" r="7" fill="#e5392b"/><circle cx="605" cy="338" r="7" fill="#ff9d1c"/><circle cx="620" cy="338" r="7" fill="#46a53a"/></g></a>
+ <path fill="#2b3040" d="M0 362h1200v68H0z"/><path stroke="#fff" stroke-width="4" stroke-dasharray="34 26" opacity=".75" d="M0 408h1200"/>
+ <g fill="#2f7d4f"><circle cx="350" cy="312" r="28"/><circle cx="870" cy="310" r="30"/></g><path stroke="#5b3a22" stroke-width="7" d="M350 330v34M870 330v34"/>
+ <a href="/ha-derech-sheli/" aria-label="הדרך שלי, נהיגה"><path id="beam" fill="#fff3b0" opacity=".45" d="M508 382 380 366v36l128-6z"/><path fill="#12a67c" d="M504 394v-16q2-11 24-13l22-20q5-5 14-5h42q10 0 17 7l17 18q18 2 19 14v15z"/><path fill="#d5f3ff" d="m541 365 15-14q3-3 9-3h15v17zM588 348h17q6 0 10 4l12 13h-39z"/><g fill="#12141c"><circle cx="537" cy="395" r="14"/><circle cx="629" cy="395" r="14"/></g><g fill="#c9d0dd"><circle cx="537" cy="395" r="6"/><circle cx="629" cy="395" r="6"/></g><path fill="#fff3b0" d="M504 377h9v8h-9z"/></a>
+ <a href="/english-trip/" aria-label="אנגלית לדרך"><g transform="translate(146 26) scale(.8)"><g class="plane"><path fill="#fff" d="M704 170q-22-1-22-9t22-9h62l14-22h10l-5 24q8 3 8 8t-10 8z"/><path fill="#7a5cff" d="m716 164 34 0 22 26h-12zM722 152l18-20h9l-8 20z"/></g></g></a>
+ <g id="rain" class="rain" hidden></g>
+</svg>
+<div class="w"><div><h1 id="hi">שלום</h1><p id="date"></p></div><div class="t"><div class="d" id="temp">–°</div><p id="cond">&nbsp;</p></div></div>
+</header>
+
+<style>
+.adv{font-size:19px;font-weight:500;margin:20px 0 12px;text-wrap:balance}
+.hrs{display:flex;overflow-x:auto;scrollbar-width:none;margin-inline:-18px;padding-inline:18px;gap:4px}
+.hrs div{flex:1 0 54px;text-align:center;font-size:14px;color:var(--mute)}
+.hrs b{display:block;font-size:17px;color:var(--ink)}
+.hrs i{display:block;height:44px;margin:4px auto;width:26px;border-radius:8px;background:linear-gradient(to top,#2f80ed var(--p),var(--line) var(--p))}
+h2{font-size:34px;margin:30px 0 8px}
+.li{display:flex;align-items:center;gap:12px;padding:12px 0;border-bottom:1px solid var(--line);min-height:52px}
+.li s{width:14px;height:14px;border-radius:5px;flex:none}.li span{flex:1}.li small{color:var(--mute);flex:none;font-size:14px}.li.late small{color:var(--hot);font-weight:700}
+.fv{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;margin:16px -18px 0;padding-inline:18px}
+.fv button{flex:none;min-height:46px;border:0;border-radius:14px;padding:0 16px;background:#12a67c;color:#04251b;font-weight:700}
+</style>
+<main class="w">
+<p class="adv" id="adv">טוען את מזג האוויר…</p>
+<div class="hrs" id="hrs"></div>
+<div class="fv" id="fv" hidden></div>
+<h2>היום שלי</h2>
+<div id="today"></div>
+
+<style>
+.g{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.g>*{border:0;text-align:right;border-radius:22px;padding:16px;min-height:138px;display:flex;flex-direction:column;justify-content:space-between;background:var(--c);color:var(--k)}
+.g .d{font-size:32px}.g small{font-size:15px;line-height:1.35;font-weight:500}
+@media(min-width:760px){.g{grid-template-columns:repeat(3,minmax(0,1fr))}.g>*{min-height:160px}}
+.set{margin-top:22px;width:100%;min-height:48px;border:2px solid var(--line);background:none;border-radius:16px;font-weight:500}
+dialog{border:0;border-radius:22px;padding:22px;width:min(460px,92vw);background:var(--bg);color:var(--ink)}dialog::backdrop{background:#0009}
+dialog h2{margin-top:0}dialog h2~h2{margin-top:24px}dialog p{margin:0 0 10px;color:var(--mute)}
+dialog input,dialog textarea{width:100%;border:2px solid var(--line);border-radius:14px;padding:12px;background:none;font-size:16px}
+.bt{min-height:46px;border:0;border-radius:14px;padding:0 18px;background:#14213d;color:#fff;font-weight:700;margin-top:8px}.bt.o{background:none;color:inherit;border:2px solid var(--line)}
+</style>
+<h2>האפליקציות</h2>
+<div class="g">
+ <a href="/ha-derech-sheli/" style="--c:#12a67c;--k:#04251b"><span class="d">הדרך שלי</span><small id="s-car"></small></a>
+ <a href="/shamayim/" style="--c:#1764d0;--k:#fff"><span class="d">שמיים</span><small id="s-wx">מכ״ם גשם ותחזית</small></a>
+ <a href="shopping.html" style="--c:#ffd400;--k:#191714"><span class="d">הסל שלי</span><small id="s-shop"></small></a>
+ <a href="#" data-light style="--c:#43264f;--k:#ffd9a3"><span class="d">אור הבית</span><small id="s-light"></small></a>
+ <a href="https://claude.ai/artifact/1BCBM3yiSRPbn3JnFKr5Hm" target="_blank" rel="noopener" style="--c:#ff6a3d;--k:#2b0d03"><span class="d">לאן עכשיו</span><small>תכנון טיולים, נפתח ב-Claude</small></a>
+ <a href="/english-trip/" style="--c:#7a5cff;--k:#fff"><span class="d">אנגלית לדרך</span><small id="s-eng"></small></a>
+</div>
+<button class="set" id="set">הגדרות והעברת נתונים</button>
+</main>
+<dialog id="dlg">
+ <h2>אור הבית</h2><p>הכתובת של אפליקציית המפסקים. מדביקים פעם אחת.</p>
+ <input id="lurl" type="url" dir="ltr" placeholder="https://or-habayit….workers.dev" aria-label="כתובת אור הבית"><button class="bt" id="lsave">שמור</button>
+ <h2>העברת נתונים</h2><p>פתח אפליקציה ישנה מהאייקון שלה, לחץ על "העתק נתונים", וחזור להדביק כאן. הנתונים שמודבקים מחליפים את מה ששמור כאן לאותה אפליקציה.</p>
+ <textarea id="imp" rows="3" aria-label="נתונים להדבקה"></textarea><button class="bt" id="isave">הכנס נתונים</button>
+ <p id="msg" role="status" style="margin-top:10px"></p><button class="bt o" id="cls">סגור</button>
+</dialog>
+<script>
+{
+const $=i=>document.getElementById(i),esc=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const rd=(k,d)=>{try{const v=JSON.parse(localStorage.getItem(k));return v??d}catch(e){return d}};
+const wr=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v));return true}catch(e){return false}};
+try{sessionStorage.setItem('hub','1')}catch(e){}
+const DAY=['ראשון','שני','שלישי','רביעי','חמישי','שישי','שבת'];
+const cond=c=>c===0?'בהיר':c<=2?'מעונן חלקית':c===3?'מעונן':c<=48?'ערפל':c<=57?'טפטוף':c<=67?'גשם':c<=77?'שלג':c<=82?'ממטרים':c<=86?'שלג':'סופת רעמים';
+const wet=c=>c>=51;
+
+function sky(cur,rise,set){
+ const n=new Date(),h=n.getHours()+n.getMinutes()/60,r=rise??6.3,s=set??17.5,c=cur?cur.weather_code:1;
+ const k=h<r-.7||h>s+.8?'n':h<r+.8?'a':h>s-.8?'e':(c>=3?'c':'d');
+ const P={n:['#0d1638','#3a3f7a','#fff','#27305f','#1c2550','#1d4a3a','#131b3c'],a:['#5a6fc0','#ffc49a','#14213d','#8a7fb8','#6a6aa5','#4f9a63','#5d6396'],d:['#2b8df0','#bfe5ff','#0b1a38','#8fbde4','#5f97c9','#58b265','#6f9cc9'],c:['#7d90a8','#cfd9e3','#0b1a38','#9fb0c2','#7a8ea4','#5b9665','#8093a8'],e:['#4a3f94','#ff9a62','#fff','#7d5597','#5a4585','#3f7d58','#4d3f7c']}[k];
+ ['--s1','--s2','--st','--m2','--m1','--g','--b'].forEach((v,i)=>$('hero').style.setProperty(v,P[i]));
+ const dark=k==='n'||k==='e';
+ $('hero').style.setProperty('--lit',dark?'#ffd36b':'#a9d8f0');$('hero').style.setProperty('--win',dark?'#ffd98a':'#ffffff55');
+ $('beam').style.display=dark?'':'none';$('orb').setAttribute('fill',k==='n'?'#f4efd8':k==='d'||k==='a'?'#ffd84a':k==='e'?'#ffb35c':'#eef2f6');
+ $('stars').innerHTML=k==='n'?Array.from({length:60},(_,i)=>`<circle cx="${i*197%1200}" cy="${i*83%215}" r="${i%3?1.2:2}" opacity="${i%2?.5:.9}"/>`).join(''):'';
+ $('clouds').style.display=c>=2?'':'none';$('clouds').setAttribute('fill',k==='n'?'#8089b5':'#fff');
+ const w=wet(c);$('rain').toggleAttribute('hidden',!w);
+ $('rain').innerHTML=w?`<path d="${Array.from({length:170},(_,i)=>`M${i*211%1240} ${i*97%440-48}l-5 17`).join('')}"/>`:'';
+}
+$('bw').innerHTML=[[60,200,74,150],[146,240,60,110],[225,175,64,175],[940,215,70,135],[1022,180,62,170],[1096,245,70,105]].map(([x,y,w,h])=>{let o='';for(let r=y+14;r<y+h-20;r+=26)for(let c=x+10;c<x+w-14;c+=19)if((r*7+c*3)%5)o+=`<path d="M${c} ${r}h10v13h-10z"/>`;return o}).join('');
+
+function wx(j){
+ const c=j.current,H=j.hourly,hr=t=>+t.slice(11,13)+t.slice(14,16)/60;
+ sky(c,hr(j.daily.sunrise[0]),hr(j.daily.sunset[0]));
+ $('temp').textContent=Math.round(c.temperature_2m)+'°';$('cond').textContent=cond(c.weather_code)+' · '+j.place;
+ const now=Date.now()/1000+j.utc_offset_seconds;let i=H.time.findIndex(t=>Date.parse(t+'Z')/1000>now-3600);if(i<0)i=0;
+ const ix=Array.from({length:14},(_,k)=>i+k).filter(k=>H.time[k]);
+ $('hrs').innerHTML=ix.map((k,n)=>{const p=H.precipitation_probability[k]||0;return`<div>${n?H.time[k].slice(11,16):'עכשיו'}<i style="--p:${p}%"></i>${p}%<b>${Math.round(H.temperature_2m[k])}°</b></div>`}).join('');
+ const rk=ix.find(k=>H.precipitation_probability[k]>=45),T=ix.map(k=>H.temperature_2m[k]),lo=Math.round(Math.min(...T)),hi=Math.round(Math.max(...T)),a=[];
+ if(rk!=null)a.push(rk===ix[0]?'סיכוי גבוה לגשם עכשיו, קח מטרייה.':`גשם צפוי בסביבות ${H.time[rk].slice(11,16)}, קח מטרייה.`);
+ if(lo<=12)a.push(`יורד עד ${lo}°, כדאי מעיל.`);else if(hi>=32)a.push(`חם, עד ${hi}°. קח מים לרכב.`);
+ if(!a.length)a.push(`בלי גשם בשעות הקרובות, בין ${lo}° ל-${hi}°.`);
+ $('adv').textContent=a.join(' ');
+ $('s-wx').textContent=`מחר ${Math.round(j.daily.temperature_2m_min[1])}°–${Math.round(j.daily.temperature_2m_max[1])}°, ${cond(j.daily.weather_code[1])}`;
+}
+async function loadWx(){
+ const l=rd('wx-loc',null),L=l&&l.lat?l:{name:'ראשון לציון',lat:31.973,lon:34.789},old=rd('hub-wx',null);
+ const same=old&&old.lat0===L.lat&&Date.now()-old.at<6*36e5;if(same)wx(old);
+ try{const r=await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${L.lat}&longitude=${L.lon}&timezone=auto&forecast_days=2&current=temperature_2m,weather_code&hourly=temperature_2m,precipitation_probability&daily=weather_code,temperature_2m_max,temperature_2m_min,sunrise,sunset`);
+  if(!r.ok)throw 0;const j=await r.json();j.place=L.name;j.lat0=L.lat;j.at=Date.now();wr('hub-wx',j);wx(j)}
+ catch(e){if(!same)$('adv').textContent='אין כרגע חיבור למזג האוויר.'}
+}
+
+function mine(){
+ const n=new Date(),h=n.getHours(),mid=new Date(n.getFullYear(),n.getMonth(),n.getDate());
+ $('hi').textContent=h<5?'לילה טוב':h<12?'בוקר טוב':h<17?'צהריים טובים':h<21?'ערב טוב':'לילה טוב';
+ $('date').textContent=`יום ${DAY[n.getDay()]}, ${n.toLocaleDateString('he-IL',{day:'numeric',month:'long'})}`;
+ const row=(c,t,s,u,late)=>`<a class="li${late?' late':''}" href="${esc(u)}"><s style="background:${c}"></s><span>${esc(t)}</span><small>${esc(s)}</small></a>`,out=[];
+ const R=rd('dms_reminders',[]).filter(r=>r.date).map(r=>{const[y,m,d]=r.date.split('-').map(Number),[a,b]=(r.time||'23:59').split(':').map(Number);return{...r,w:new Date(y,m-1,d,a,b),dd:Math.round((new Date(y,m-1,d)-mid)/864e5)}}).filter(r=>r.dd<=1).sort((a,b)=>a.w-b.w);
+ R.forEach(r=>out.push(row('#12a67c',r.title,r.w<n?'עבר':(r.dd?'מחר':'היום')+(r.time?' '+r.time:''),'/ha-derech-sheli/#remind',r.w<n)));
+ const pk=rd('dms_park',null);if(pk&&Date.now()-pk.t<864e5)out.push(row('#12a67c','הרכב חונה'+(pk.place?' ב'+pk.place:''),'איפה חניתי','/ha-derech-sheli/#park'));
+ if(rd('dms_trip',null))out.push(row('#12a67c','נסיעה פעילה','המשך','/ha-derech-sheli/'));
+ const s=rd('shoplist-sum',null);if(s&&s.left)out.push(row('#e0b800',s.left===1?'מוצר אחד לקנות':s.left+' מוצרים לקנות',s.chain?'הכי זול ב'+s.chain:'','shopping.html'));
+ const p=rd('eng-trip-v1',null),d=Math.floor(new Date(n.getFullYear(),n.getMonth(),n.getDate(),12).getTime()/864e5);
+ if(p&&p.last&&p.last!==d)out.push(row('#7a5cff','אימון אנגלית קצר',p.last===d-1&&p.st?`לשמור על רצף ${p.st}`:'10 דקות','/english-trip/'));
+ $('today').innerHTML=out.join('')||'<p style="color:var(--mute);margin:0">אין כרגע שום דבר שמחכה לך. תזכורות מ"הדרך שלי" ורשימת הקניות יופיעו כאן.</p>';
+ const F=rd('dms_favs',[]),f=[...F.filter(x=>x.pin),...F.filter(x=>!x.pin)].slice(0,8);
+ $('fv').hidden=!f.length;$('fv').innerHTML=f.map((x,i)=>`<button data-f="${i}">נווט: ${esc(x.name)}</button>`).join('');
+ $('fv').onclick=e=>{const b=e.target.closest('button');if(!b)return;const x=f[b.dataset.f],ll=x.lat!=null;
+  wr('dms_lastdest',{name:x.name,q:x.q||'',phone:x.phone||'',lat:x.lat,lon:x.lon});
+  location.href=rd('dms_nav','waze')==='google'?`https://www.google.com/maps/dir/?api=1&destination=${ll?x.lat+','+x.lon:encodeURIComponent(x.q)}&travelmode=driving`:`https://waze.com/ul?${ll?`ll=${x.lat}%2C${x.lon}`:'q='+encodeURIComponent(x.q)}&navigate=yes`};
+ $('s-car').textContent=F.length?`${F.length} יעדים קבועים, חניה ותזכורות`:'ניווט, חניה ותזכורות';
+ $('s-shop').textContent=s&&s.all?`${s.all} בסל, ₪${Math.round(s.sum)} ב${s.chain}`:'רשימה והשוואת רשתות';
+ $('s-eng').textContent=p&&p.st&&p.last>=d-1?`רצף של ${p.st} ימים`:'אימון יומי קצר';
+ const u=rd('hub-light','');$('s-light').textContent=u?'מפסקים ואוטומציות':'לחץ לחיבור חד-פעמי';
+ document.querySelectorAll('[data-light]').forEach(a=>{a.setAttribute('href',u||'#');a.onclick=u?null:e=>{e.preventDefault();openSet()}});
+}
+function openSet(){$('lurl').value=rd('hub-light','');$('imp').value='';$('msg').textContent='';$('dlg').showModal()}
+$('set').onclick=openSet;$('cls').onclick=()=>$('dlg').close();
+$('lsave').onclick=()=>{let v=$('lurl').value.trim();if(v&&!/^https?:/i.test(v))v='https://'+v;
+ try{if(v&&new URL(v).protocol!=='https:')throw 0;wr('hub-light',v);$('msg').textContent=v?'הכתובת נשמרה.':'הכתובת נמחקה.';mine()}catch(e){$('msg').textContent='זו לא כתובת תקינה.'}};
+$('isave').onclick=()=>{try{const j=JSON.parse($('imp').value);if(j.hub!==1)throw 0;
+  const K=Object.entries(j.d).filter(([k,v])=>/^(dms_|wx-|eng-trip|shoplist)/.test(k)&&typeof v==='string');K.forEach(([k,v])=>localStorage.setItem(k,v));
+  $('imp').value='';$('msg').textContent=K.length?'הנתונים נכנסו.':'לא היו נתונים להעברה.';mine();loadWx()}
+ catch(e){$('msg').textContent='הנתונים לא נקלטו. העתק שוב מהאפליקציה והדבק הכל.'}};
+const go=()=>{mine();loadWx()};
+sky();go();
+document.addEventListener('visibilitychange',()=>{if(!document.hidden)go()});addEventListener('pageshow',e=>{if(e.persisted)go()});
+if('serviceWorker'in navigator)addEventListener('load',()=>navigator.serviceWorker.register('../sw.js').catch(()=>{}));
+}
+</script>
+</body>
+</html>

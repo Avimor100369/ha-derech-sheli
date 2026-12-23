@@ -1207,5 +1207,6 @@ keepAwake();
 document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible'){tick();renderReminders();renderTripState();applyTheme();if(activeTrip())startWatch();keepAwake()}else keepAwake()});
 if('serviceWorker'in navigator&&location.protocol.startsWith('http'))window.addEventListener('load',()=>navigator.serviceWorker.register('./sw.js').catch(()=>{}));
 </script>
+<script src="hub/back.js" defer></script>
 </body>
 </html>

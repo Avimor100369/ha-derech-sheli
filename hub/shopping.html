@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="he" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#ffd400">
+<title>הסל שלי</title>
+<meta name="claude:search" content="אפליקציית רשימת קניות בעברית עם קטלוג מוצרים לפי מחלקות: ירקות, בשר, דגים, חלב, שימורים, ניקיון, כביסה ועוד. בונים סל, ורואים איזו רשת מוציאה את הסל כולו הכי זול. אפשר לעדכן מחירים מהקבלה. עיצוב צהוב כמו תווית מחיר.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Secular+One&family=Rubik:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fffdf6,#141210);--card:light-dark(#fff,#1f1c18);--ink:light-dark(#191714,#f5f0e6);--mute:light-dark(#6b645a,#a89f92);--line:light-dark(#ece5d6,#332e27);--y:#ffd400;--r:#ff4b2b;--g:light-dark(#0c7a43,#3ccf84);--yt:#191714}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Rubik,Heebo,Arial,sans-serif;overflow-x:clip;padding-bottom:96px}
+h1,h2,h3{font-family:"Secular One",Rubik,sans-serif;font-weight:400;line-height:1.05;margin:0}
+button,input{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--r);outline-offset:2px}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{background:var(--y);color:var(--yt);padding:20px 16px 0}
+.hw{max-width:1100px;margin:0 auto}
+.top{display:flex;align-items:end;justify-content:space-between;gap:12px;flex-wrap:wrap}
+header h1{font-size:clamp(34px,7vw,52px)}
+header p{margin:4px 0 0;font-size:15px}
+.tag{background:var(--yt);color:var(--y);border-radius:14px;padding:10px 16px;text-align:center;min-width:150px}
+.tag b{display:block;font:400 28px/1.1 "Secular One",sans-serif}
+.tag small{font-size:13px}
+nav{display:flex;gap:4px;margin-top:18px}
+nav button{border:0;background:transparent;padding:12px 18px;border-radius:14px 14px 0 0;font-weight:700;min-height:48px;color:var(--yt)}
+nav button[aria-selected=true]{background:var(--bg);color:var(--ink)}
+nav .n{display:inline-block;background:var(--r);color:#fff;border-radius:99px;font-size:12px;padding:1px 7px;margin-inline-start:6px}
+</style>
+<header>
+ <div class="hw">
+  <div class="top">
+   <div><h1>הסל שלי</h1><p>בוחרים מוצרים, ורואים איפה הסל כולו יוצא הכי זול · <b id="pc"></b> מוצרים ב-5 רשתות</p></div>
+   <div class="tag" id="tag"><small>הסל הכי זול</small><b id="tagSum">—</b><small id="tagChain">הוסף מוצרים</small></div>
+  </div>
+  <nav role="tablist">
+   <button role="tab" id="t-cat" aria-selected="true" data-v="cat">קטלוג</button>
+   <button role="tab" id="t-list" aria-selected="false" data-v="list">הרשימה<span class="n" id="cnt">0</span></button>
+   <button role="tab" id="t-cmp" aria-selected="false" data-v="cmp">השוואת רשתות</button>
+  </nav>
+ </div>
+</header>
+
+<style>
+main{max-width:1100px;margin:0 auto;padding:16px}
+.bar{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
+.search{flex:1 1 240px;border:2px solid var(--line);background:var(--card);border-radius:14px;padding:12px 14px;font-size:16px;min-height:48px}
+.btn{border:2px solid var(--ink);background:transparent;border-radius:14px;padding:10px 16px;font-weight:700;min-height:48px}
+.btn.p{background:var(--ink);color:var(--bg)}
+.cats{display:flex;gap:8px;padding-bottom:6px;margin-bottom:12px;scrollbar-width:thin}
+.cats button{flex:none;border:2px solid var(--line);background:var(--card);border-radius:99px;padding:8px 14px;min-height:44px;font-weight:500}
+.cats button[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.sec h2{font-size:24px;margin:20px 0 10px;display:flex;gap:10px;align-items:center}
+.sec h2 i{font-style:normal;width:34px;height:34px;border-radius:10px;display:grid;place-items:center;font-size:18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,250px),1fr));gap:8px}
+.sub{font:700 15px Rubik,sans-serif;color:var(--mute);margin:14px 0 8px;display:flex;align-items:center;gap:8px}.sub::after{content:'';flex:1;height:2px;background:var(--line)}.cn{font:500 13px Rubik,sans-serif;color:var(--mute);margin-inline-start:auto}
+.it{display:flex;align-items:center;gap:10px;background:var(--card);border:2px solid var(--line);border-radius:14px;padding:8px 10px 8px 8px}
+.it.on{border-color:var(--ink);box-shadow:4px 4px 0 var(--y)}
+.it .nm{flex:1;line-height:1.25}
+.it .nm small{display:block;color:var(--mute);font-size:13px}
+.q{display:flex;align-items:center;gap:2px}
+.q button{width:40px;height:40px;border-radius:12px;border:0;background:var(--line);font-size:20px;font-weight:700}
+.q .add{background:var(--y);color:var(--yt)}
+.q span{min-width:26px;text-align:center;font-weight:700}
+.note{color:var(--mute);font-size:13px;margin:6px 0 0}
+.empty{text-align:center;padding:48px 16px;color:var(--mute)}
+.empty h3{font-size:26px;color:var(--ink);margin-bottom:6px}
+.row{display:flex;align-items:center;gap:10px;padding:10px 0;border-bottom:1px solid var(--line)}
+.row .ck{width:28px;height:28px;accent-color:var(--g);flex:none}
+.row.done .nm{text-decoration:line-through;color:var(--mute)}
+.row .nm{flex:1}
+.lnk{border:0;background:none;color:var(--r);font-weight:700;padding:8px;min-height:44px;font-size:14px}
+</style>
+<main>
+ <section id="v-cat">
+  <div class="bar">
+   <input class="search" id="q" type="search" placeholder="חיפוש מוצר… (למשל: חלב, טונה, אבקת כביסה)" aria-label="חיפוש מוצר">
+   <button class="btn" id="addCustom">+ מוצר משלי</button>
+  </div>
+  <div class="cats scroll" id="cats"></div>
+  <div id="catalog"></div>
+ </section>
+
+ <section id="v-list" hidden>
+  <div class="bar"><h2 style="flex:1;font-size:28px">רשימת הקניות</h2><button class="btn" id="clearDone">נקה מסומנים</button><button class="btn" id="clearAll">רוקן סל</button></div>
+  <div id="list"></div>
+ </section>
+
+<style>
+.win{background:var(--ink);color:var(--bg);border-radius:20px;padding:22px;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px;align-items:center;margin-bottom:18px}
+.win h2{font-size:clamp(28px,5vw,44px)}
+.win h2 em{font-style:normal;color:var(--y)}
+.win p{margin:6px 0 0;opacity:.85}
+.win .save{background:var(--y);color:var(--yt);border-radius:16px;padding:14px 18px;text-align:center}
+.win .save b{display:block;font:400 30px/1 "Secular One",sans-serif}
+.ch{display:grid;grid-template-columns:110px minmax(0,1fr) 96px;gap:10px;align-items:center;padding:8px 0}
+.ch .lb{font-weight:700}
+.ch .tr{background:var(--line);border-radius:10px;height:38px;overflow:hidden}
+.ch .fl{height:100%;border-radius:10px;display:flex;align-items:center;padding-inline:10px;font-size:13px;font-weight:700;color:#fff;transition:width .4s}
+.ch .sm{font:400 20px "Secular One",sans-serif;text-align:left}
+.ch .df{display:block;font:500 12px Rubik,sans-serif;color:var(--mute)}
+.split{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:18px;margin-top:22px}
+.box{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:16px}
+.box h3{font-size:20px;margin-bottom:8px}
+table{width:100%;border-collapse:collapse;font-size:14px}
+th,td{padding:7px 6px;border-bottom:1px solid var(--line);text-align:right;white-space:nowrap}
+th{font-weight:700;color:var(--mute);font-size:13px}
+td.min{color:var(--g);font-weight:700}
+td.mine{text-decoration:underline dotted var(--r) 2px}
+td:first-child{white-space:normal;min-width:120px}
+@media(max-width:560px){.win{grid-template-columns:1fr}.ch{grid-template-columns:84px minmax(0,1fr) 84px}}
+</style>
+ <section id="v-cmp" hidden>
+  <div id="cmp"></div>
+ </section>
+</main>
+
+<style>
+dialog{border:0;border-radius:20px;padding:0;width:min(440px,94vw);background:var(--card);color:var(--ink)}
+dialog::backdrop{background:#0008}
+.dl{padding:20px}
+.dl h3{font-size:24px;margin-bottom:4px}
+.dl label{display:grid;grid-template-columns:100px minmax(0,1fr);align-items:center;gap:10px;margin:8px 0;font-weight:500}
+.dl input{border:2px solid var(--line);border-radius:12px;padding:10px;font-size:16px;background:var(--bg);width:100%}
+.acts{display:flex;gap:8px;justify-content:flex-start;margin-top:14px;flex-wrap:wrap}
+</style>
+<dialog id="dlg"><form class="dl" id="dform" method="dialog"></form></dialog>
+
+<script>
+{
+const CH=[
+ {id:'rami',n:'רמי לוי',c:'#0062b3',f:1.00},
+ {id:'yoch',n:'יוחננוף',c:'#e1251b',f:1.02},
+ {id:'carr',n:'קרפור',c:'#1e4fa0',f:1.12},
+ {id:'vict',n:'ויקטורי',c:'#e2007a',f:1.13},
+ {id:'shuf',n:'שופרסל',c:'#d71920',f:1.15}
+];
+// price = estimated base (₪), around Rami Levy level
+const CATS=[
+ ['veg','פירות וירקות','🥕','#e8f6e9',`#ירקות,עגבניות 1 ק"ג|7.9,עגבניות שרי 500 גר'|9.9,עגבניות תמר 500 גר'|11.9,מלפפונים 1 ק"ג|6.9,פלפל אדום 1 ק"ג|12.9,פלפל צהוב 1 ק"ג|12.9,פלפל ירוק 1 ק"ג|9.9,פלפל חריף|4.9,בצל יבש 1 ק"ג|4.9,בצל סגול 1 ק"ג|6.9,בצל ירוק|3.9,שום (3 ראשים)|6.9,שום קלוף 200 גר'|8.9,תפוחי אדמה 1 ק"ג|4.9,תפוחי אדמה אדומים 1 ק"ג|5.9,בטטה 1 ק"ג|7.9,גזר 1 ק"ג|4.5,קישואים 1 ק"ג|8.9,חצילים 1 ק"ג|7.9,כרוב לבן|6.9,כרוב סגול|7.9,כרובית|9.9,ברוקולי|9.9,חסה ערבית|5.9,חסה אייסברג|6.9,עלי בייבי 250 גר'|11.9,סלק 1 ק"ג|5.9,קולורבי 1 ק"ג|6.9,סלרי|7.9,דלעת 1 ק"ג|5.9,פטריות שמפיניון 250 גר'|7.9,פטריות פורטובלו 250 גר'|10.9,תירס טרי 4 יח'|9.9,שעועית ירוקה 500 גר'|9.9,צנונית|4.9,ג'ינג'ר 100 גר'|3.9,#עשבי תיבול,פטרוזיליה|3.9,כוסברה|3.9,שמיר|3.9,נענע|3.9,בזיליקום|4.9,#פירות,בננות 1 ק"ג|8.9,תפוחים אדומים 1 ק"ג|9.9,תפוחים ירוקים 1 ק"ג|10.9,אגסים 1 ק"ג|12.9,תפוזים 1 ק"ג|5.9,קלמנטינות 1 ק"ג|7.9,אשכוליות 1 ק"ג|6.9,לימונים 1 ק"ג|8.9,ענבים ירוקים 1 ק"ג|15.9,ענבים אדומים 1 ק"ג|15.9,אבטיח 1 ק"ג|3.9,מלון 1 ק"ג|6.9,אבוקדו 1 ק"ג|14.9,מנגו 1 ק"ג|14.9,אפרסקים 1 ק"ג|12.9,שזיפים 1 ק"ג|12.9,אפרסמון 1 ק"ג|9.9,קיווי 1 ק"ג|14.9,רימונים 1 ק"ג|11.9,תותים 500 גר'|14.9,אוכמניות 125 גר'|11.9,אננס|14.9`],
+ ['meat','בשר ועוף','🍗','#fde9e4',`#עוף,חזה עוף 1 ק"ג|36.9,שניצל עוף פרוס 1 ק"ג|39.9,פרגיות 1 ק"ג|49.9,שוקיים 1 ק"ג|21.9,ירכיים 1 ק"ג|24.9,כנפיים 1 ק"ג|17.9,עוף שלם 1 ק"ג|15.9,עוף מנוקה לחלקים 1 ק"ג|18.9,כבד עוף 500 גר'|14.9,לבבות עוף 500 גר'|12.9,קורקבנים 500 גר'|12.9,עוף טחון 1 ק"ג|34.9,#הודו,חזה הודו 1 ק"ג|44.9,שניצל הודו 1 ק"ג|44.9,הודו טחון 1 ק"ג|39.9,כנפי הודו 1 ק"ג|19.9,#בקר וטלה,בשר טחון בקר 1 ק"ג|59.9,אנטריקוט 1 ק"ג|119.9,סינטה 1 ק"ג|99.9,צלי כתף 1 ק"ג|74.9,בשר לגולאש 1 ק"ג|64.9,אסאדו 1 ק"ג|79.9,פילה בקר 1 ק"ג|169.9,כבד בקר 1 ק"ג|49.9,המבורגר 8 יח'|39.9,קבב 1 ק"ג|44.9,כבש טחון 1 ק"ג|89.9,צלעות טלה 1 ק"ג|129.9,#נקניקים ומעדניה,נקניקיות 400 גר'|14.9,נקניקיות עוף 400 גר'|12.9,מרגז 400 גר'|24.9,פסטרמה פרוסה 200 גר'|14.9,חזה הודו מעושן 200 גר'|14.9,סלמי 200 גר'|12.9,נקניק פיקנטי|15.9,#מוכן,שניצל מוכן קפוא 1 ק"ג|39.9,נאגטס 1 ק"ג|34.9,קציצות מוכנות|24.9`],
+ ['fish','דגים','🐟','#e3f1fb',`#טרי,פילה סלמון 1 ק"ג|79.9,דניס שלם 1 ק"ג|54.9,לברק 1 ק"ג|59.9,פילה אמנון 1 ק"ג|44.9,מושט שלם 1 ק"ג|29.9,בורי 1 ק"ג|34.9,#קפוא,פילה מושט קפוא 800 גר'|29.9,פילה הייק 1 ק"ג|29.9,בקלה קפוא 1 ק"ג|34.9,סלמון קפוא 1 ק"ג|69.9,שרימפס 400 גר'|39.9,קלמרי טבעות 500 גר'|29.9,שניצל דג 600 גר'|22.9,אצבעות דג|19.9,#מעושן ומלוח,סלמון מעושן 100 גר'|14.9,הרינג 400 גר'|13.9,מטיאס 300 גר'|14.9,סלט דג 200 גר'|9.9`],
+ ['dairy','חלב, גבינות וביצים','🥛','#fff7d6',`#חלב,חלב 3% ליטר|7.1,חלב 3% 2 ליטר|13.9,חלב 1% ליטר|7.1,חלב 2% ליטר|7.1,חלב דל לקטוז ליטר|8.9,חלב עמיד 1 ליטר|7.9,חלב עיזים ליטר|14.9,חלב שוקו|7.9,משקה סויה ליטר|11.9,משקה שקדים ליטר|12.9,משקה שיבולת שועל ליטר|12.9,#גבינות רכות,קוטג' 5%|6.2,קוטג' 3%|6.5,גבינה לבנה 5% 250 גר'|5.2,גבינה לבנה 9%|5.9,גבינה לבנה 3%|5.5,גבינת שמנת 30%|8.9,גבינת שמנת 16%|8.9,לבנה 500 גר'|7.9,ריקוטה 250 גר'|9.9,מסקרפונה 250 גר'|14.9,גבינת עיזים רכה|16.9,#גבינות קשות וצהובות,גבינה צהובה 9% 200 גר'|12.9,גבינה צהובה 28% 200 גר'|12.9,גבינה צהובה מגורדת 200 גר'|12.9,גבינה צהובה מארז קילו|49.9,מוצרלה מגורדת|13.9,מוצרלה כדורים|12.9,פרמזן 100 גר'|17.9,צ'דר 200 גר'|16.9,גאודה 200 גר'|14.9,קשקבל 200 גר'|19.9,גבינה מותכת משולשים|9.9,#גבינות מלוחות,בולגרית 5% 250 גר'|11.9,בולגרית 24%|14.9,פטה 250 גר'|14.9,צפתית 250 גר'|13.9,חלומי 250 גר'|16.9,לבנה בשמן|19.9,#שמנת וחמאה,שמנת מתוקה 32% 250 מ"ל|5.9,שמנת לבישול 15%|5.9,שמנת חמוצה 15%|4.9,שמנת חמוצה 27%|5.5,חמאה 200 גר'|9.9,חמאה מלוחה 200 גר'|10.9,מרגרינה|6.9,ממרח חמאה|9.9,#יוגורט ומעדנים,יוגורט טבעי 3% 4 יח'|11.9,יוגורט יווני|5.9,יוגורט פרי 4 יח'|11.9,יוגורט חלבון|6.9,אשל|4.9,גיל|4.9,לבן 1 ליטר|7.9,מעדן שוקולד 4 יח'|11.9,פודינג וניל 4 יח'|11.9,מילקי|11.9,דנונה בטעמים|11.9,#ביצים,ביצים L 12 יח'|13.9,ביצים M 12 יח'|12.9,ביצים XL 12 יח'|15.9,ביצים L תבנית 30|32.9,ביצי חופש|19.9`],
+ ['bread','לחם ומאפים','🥖','#f8eddc',`#לחם,לחם אחיד פרוס|7.0,לחם לבן פרוס|8.9,לחם מלא|9.9,לחם שיפון|11.9,לחם כוסמין|14.9,לחם קל|13.9,לחם ללא גלוטן|19.9,חלה|8.9,חלה מתוקה|11.9,באגט|6.9,לחם מחמצת|16.9,#פיתות ולחמניות,פיתות 10 יח'|7.9,פיתות מלאות|9.9,לאפות 5 יח'|12.9,לחמניות 6 יח'|8.9,לחמניות המבורגר|9.9,לחמניות נקניקיה|9.9,טורטיות 10 יח'|12.9,#מאפים,קרואסונים 4 יח'|14.9,עוגת שמרים|19.9,עוגה בחושה|14.9,רוגלך 400 גר'|14.9,בורקס גבינה טרי|9.9,#קרקרים ופריכיות,פריכיות אורז|7.9,פריכיות תירס|7.9,קרקר מלוח|7.9,בייגלה|5.9,מצות|14.9,קרוטונים|5.9`],
+ ['cans','שימורים וממרחים','🥫','#fbe7e7',`#דגים בקופסה,טונה בשמן 4 יח'|24.9,טונה במים 4 יח'|24.9,טונה בשמן זית 4 יח'|29.9,סרדינים|6.9,סלמון בקופסה|14.9,#ירקות בקופסה,תירס מתוק|5.9,אפונה וגזר|5.9,אפונה|5.9,שעועית ירוקה קופסה|5.9,פטריות חתוכות|5.9,לבבות דקל|11.9,ארטישוק|12.9,סלק בקופסה|5.9,#קטניות בקופסה,חומוס גרגירים|4.5,שעועית אדומה|5.9,שעועית לבנה ברוטב|6.9,עדשים קופסה|5.9,#עגבניות,רסק עגבניות|3.9,עגבניות מרוסקות|5.9,עגבניות שלמות קלופות|5.9,רוטב פסטה|9.9,#חמוצים וזיתים,מלפפונים חמוצים|9.9,מלפפונים במלח|9.9,זיתים ירוקים|7.9,זיתים שחורים|7.9,זיתי קלמטה|12.9,פלפלים קלויים|11.9,כרוב כבוש|7.9,#ממרחים וסלטים,חומוס מוכן 400 גר'|7.9,טחינה גולמית 500 גר'|14.9,טחינה מוכנה|7.9,מטבוחה|7.9,סלט חצילים|7.9,ממרח שוקולד|17.9,חמאת בוטנים|16.9,ריבת תות|12.9,ריבת משמש|12.9,חלבה|14.9,סילאן|12.9,#פירות בקופסה,אפרסקים בסירופ|8.9,אננס בקופסה|8.9,רסק תפוחים|7.9`],
+ ['dry','אורז, פסטה, קטניות וקמח','🍝','#f3ecfb',`#אורז ודגנים,אורז פרסי 1 ק"ג|9.9,אורז בסמטי 1 ק"ג|13.9,אורז יסמין 1 ק"ג|12.9,אורז עגול 1 ק"ג|8.9,אורז מלא 1 ק"ג|11.9,קינואה 500 גר'|14.9,בורגול 1 ק"ג|8.9,כוסמת 500 גר'|9.9,פריקה|12.9,#פסטה,ספגטי 500 גר'|4.9,פנה 500 גר'|4.9,פוזילי 500 גר'|4.9,פרפרים 500 גר'|4.9,לזניה|7.9,פסטה מלאה|6.9,אטריות ביצים|5.9,אטריות אורז|7.9,פתיתים 500 גר'|5.9,קוסקוס 1 ק"ג|8.9,#קטניות,עדשים כתומות 1 ק"ג|10.9,עדשים ירוקות 1 ק"ג|10.9,עדשים שחורות|12.9,חומוס יבש 1 ק"ג|9.9,שעועית לבנה יבשה|11.9,אפונה יבשה|8.9,פול|9.9,#קמח ואפייה,קמח לבן 1 ק"ג|4.5,קמח תופח|5.9,קמח מלא|6.9,קמח כוסמין|12.9,סוכר לבן 1 ק"ג|5.5,סוכר חום|8.9,אבקת סוכר|5.9,שמרים יבשים|5.9,אבקת אפייה|3.9,סודה לשתייה|3.9,סוכר וניל|2.9,קקאו|12.9,שוקולד מריר לבישול|7.9,פירורי לחם|6.9,פנקו|8.9,קורנפלור|5.9,#ארוחת בוקר,דגני בוקר קורנפלקס|14.9,דגני בוקר שוקולד|17.9,גרנולה|19.9,שיבולת שועל|9.9,פירה מוכן|8.9,מרק עוף מוכן אבקה|12.9,מרק בשקית|5.9`],
+ ['oil','שמנים, רטבים ותבלינים','🫒','#eef5e1',`#שמנים וחומץ,שמן קנולה ליטר|10.9,שמן חמניות ליטר|9.9,שמן סויה ליטר|9.9,שמן זית 750 מ"ל|39.9,שמן זית ליטר|49.9,תרסיס שמן|14.9,חומץ|4.9,חומץ בלסמי|12.9,חומץ תפוחים|9.9,מיץ לימון|5.9,#רטבים,קטשופ|9.9,מיונז|12.9,מיונז לייט|12.9,חרדל|6.9,רוטב סויה|9.9,רוטב צ'ילי מתוק|9.9,רוטב ברביקיו|11.9,רוטב שום|9.9,אמבה|8.9,סחוג|8.9,הריסה|7.9,טריאקי|12.9,רוטב לסלט|11.9,#תבלינים,מלח 1 ק"ג|2.9,מלח גס|3.9,פלפל שחור|8.9,פפריקה מתוקה|7.9,פפריקה חריפה|7.9,כורכום|7.9,כמון|7.9,קינמון|7.9,אורגנו|6.9,בהרט|7.9,זעתר|8.9,שום גבישי|7.9,בצל מטוגן|8.9,אבקת מרק עוף|12.9,אבקת מרק בצל|12.9,תבלין שווארמה|7.9,עלי דפנה|4.9,#ממתיקים,דבש|24.9,סילאן|12.9,ממתיק|9.9,מייפל|24.9`],
+ ['snack','חטיפים, מתוקים ופיצוחים','🍫','#fde8f1',`#חטיפים מלוחים,במבה 80 גר'|4.9,במבה מארז|14.9,ביסלי|4.9,ביסלי מארז|14.9,צ'יפס תפו"א|5.9,דוריטוס|7.9,תפוצ'יפס|7.9,אפרופו|5.9,פופקורן למיקרו|9.9,#מתוקים,שוקולד חלב 100 גר'|6.9,שוקולד מריר|7.9,שוקולד לבן|6.9,קליק|5.9,ופלים|6.9,כיף כף|4.9,עוגיות שוקולד צ'יפס|9.9,עוגיות חמאה|9.9,ביסקוויטים|6.9,חטיף אנרגיה|4.9,חטיף דגנים מארז|12.9,סוכריות|7.9,מסטיק|5.9,מרשמלו|7.9,גלי|9.9,#פיצוחים ופירות יבשים,גרעינים שחורים|9.9,גרעינים לבנים|9.9,בוטנים קלויים|9.9,פיסטוקים|24.9,שקדים|19.9,אגוזי מלך|19.9,קשיו|24.9,תמרים 500 גר'|14.9,צימוקים|9.9,משמש מיובש|14.9,חמוציות מיובשות|12.9`],
+ ['drink','משקאות','🥤','#e4f5f6',`#מים וסודה,מים מינרליים 6×1.5 ל'|14.9,מים 6×0.5 ל'|9.9,סודה 6×1.5 ל'|11.9,מים בטעמים|5.9,#משקאות קלים,קולה 1.5 ל'|7.9,קולה זירו 1.5 ל'|7.9,ספרייט 1.5 ל'|7.9,פאנטה 1.5 ל'|7.9,שוופס|7.9,פחיות קולה 6 יח'|17.9,תה קר|6.9,משקה אנרגיה|7.9,#מיצים ותרכיזים,מיץ תפוזים טבעי ליטר|11.9,מיץ ענבים 1.5 ל'|9.9,מיץ תפוחים|9.9,נקטר אפרסק|7.9,תרכיז פטל|11.9,תרכיז ענבים|11.9,#קפה ותה,קפה נמס 200 גר'|29.9,קפה טורקי 200 גר'|13.9,קפה פילטר 250 גר'|19.9,פולי קפה 500 גר'|39.9,קפסולות קפה 10 יח'|17.9,קפה קר בקבוק|6.9,תה שחור 25 שקיקים|8.9,תה ירוק|9.9,חליטת צמחים|12.9,נענע מיובשת|6.9,שוקו אבקה|14.9,#אלכוהול,בירה 6 יח'|39.9,בירה בקבוק גדול|11.9,יין אדום|29.9,יין לבן|29.9,יין לקידוש|14.9,וודקה|49.9,ערק|49.9`],
+ ['frozen','קפואים','🧊','#e8eefc',`#ירקות קפואים,שעועית ירוקה 800 גר'|11.9,אפונה 800 גר'|10.9,תירס קפוא|10.9,ברוקולי קפוא|12.9,כרובית קפואה|11.9,ירקות מוקפצים|12.9,ירקות למרק|9.9,במיה|11.9,תרד קפוא|8.9,בצל מטוגן קפוא|9.9,פירות יער קפואים|19.9,#מוכנים,צ'יפס 2.5 ק"ג|19.9,פיצה קפואה|19.9,בורקס 800 גר'|17.9,מלוואח|13.9,ג'חנון|19.9,כיסונים|17.9,פסטל|19.9,לביבות|14.9,שניצל תירס|17.9,#בצקים,בצק עלים|12.9,בצק פילו|12.9,בצק פריך|14.9,#גלידות,גלידה ליטר|19.9,ארטיקים מארז|19.9,קרטיבים|14.9,קרח בשקית|6.9`],
+ ['clean','מוצרי ניקיון','🧽','#e5f4ff',`#כלים ומטבח,נוזל כלים 750 מ"ל|8.9,נוזל כלים ליטר|11.9,טבליות מדיח 40 יח'|39.9,ג'ל למדיח|24.9,מלח למדיח|11.9,מבריק למדיח|14.9,מסיר שומנים|14.9,מנקה כיריים|14.9,מסיר אבנית|12.9,#ניקוי הבית,אקונומיקה 4 ל'|11.9,אקונומיקה ג'ל|9.9,נוזל רצפות 2 ל'|12.9,מנקה כללי|11.9,תרסיס חלונות|11.9,מנקה אסלה|9.9,טבליות לאסלה|9.9,מנקה אמבטיה|14.9,מסיר עובש|17.9,פותח סתימות|14.9,מטהר אוויר|14.9,מנקה רהיטים|17.9,#כלי ניקוי,ספוגים 6 יח'|7.9,ספוגיות ברזל|5.9,מטליות מיקרופייבר|14.9,סמרטוט רצפה|9.9,מגב|19.9,מטאטא|19.9,יעה|9.9,כפפות גומי|7.9,מגבונים לניקוי|9.9,#שקיות,שקיות אשפה 50 יח'|11.9,שקיות אשפה גדולות|14.9,שקיות אשפה עם שרוך|14.9,שקיות פריזר|9.9,#הדברה,תרסיס נגד חרקים|19.9,מלכודות נמלים|14.9,דוחה יתושים|17.9`],
+ ['laundry','מוצרי כביסה','👕','#ecebff',`#אבקות וג'לים,ג'ל כביסה 3 ל'|34.9,ג'ל כביסה 5 ל'|49.9,אבקת כביסה 4 ק"ג|39.9,אבקת כביסה 8 ק"ג|69.9,קפסולות כביסה 40 יח'|44.9,ג'ל לכבסים כהים|29.9,ג'ל לכבסים לבנים|29.9,ג'ל לכביסה עדינה וצמר|24.9,ג'ל לבגדי תינוקות|29.9,#מרככים ותוספים,מרכך כביסה 4 ל'|19.9,מרכך מרוכז|24.9,מסיר כתמים|17.9,מלבין|14.9,בושם כביסה|19.9,מרכך למייבש|14.9,מנקה למכונת כביסה|14.9,עמילן לגיהוץ|9.9,#אביזרים,סבון כביסה מוצק|5.9,אטבי כביסה|9.9,חבל כביסה|9.9,שקית כביסה לעדינים|9.9`],
+ ['care','טואלטיקה והיגיינה','🧴','#fbeef7',`#נייר,נייר טואלט 32 גלילים|39.9,נייר טואלט 48 גלילים|54.9,מגבות נייר 6 גלילים|19.9,טישו 5 חבילות|14.9,ממחטות כיס|7.9,מגבונים לחים|7.9,#שיער,שמפו|14.9,שמפו נגד קשקשים|19.9,מרכך שיער|14.9,מסכה לשיער|19.9,ג'ל לשיער|12.9,ספריי לשיער|14.9,צבע לשיער|29.9,#גוף,סבון גוף|12.9,סבון מוצק 4 יח'|9.9,סבון ידיים|7.9,מילוי סבון ידיים|11.9,קרם גוף|19.9,קרם ידיים|12.9,קרם הגנה|39.9,דאודורנט|14.9,#פה ושיניים,משחת שיניים|9.9,מברשות שיניים|12.9,מי פה|17.9,חוט דנטלי|9.9,#גילוח,סכיני גילוח חד פעמיים|24.9,ראשי סכין|39.9,קצף גילוח|14.9,אפטר שייב|19.9,#היגיינה נשית,תחבושות|14.9,מגיני תחתון|12.9,טמפונים|17.9,#שונות,מקלוני אוזניים|4.9,צמר גפן|5.9,פלסטרים|9.9,אלכוג'ל|9.9,מסכות פנים|9.9`],
+ ['baby','תינוקות','🍼','#fff1e0',`#חיתולים,חיתולים מידה 1-2|59.9,חיתולים מידה 3-4|69.9,חיתולים מידה 5-6|69.9,חיתולי לילה|59.9,חיתולי בריכה|29.9,#מגבונים וטיפוח,מגבונים לתינוק 3 יח'|19.9,קרם החתלה|17.9,שמפו לתינוק|14.9,סבון לתינוק|14.9,שמן לתינוק|14.9,#אוכל,תמ"ל שלב 1 700 גר'|54.9,תמ"ל שלב 2|54.9,דייסה לתינוק|19.9,מחית פירות|5.9,מחית ירקות|5.9,ביסקוויט לתינוק|9.9,#אביזרים,מוצצים|19.9,בקבוק האכלה|29.9`],
+ ['disp','חד-פעמי, בית ושונות','🍽️','#eef0f2',`#חד-פעמי,צלחות 50 יח'|9.9,צלחות קטנות|7.9,כוסות 100 יח'|8.9,כוסות לשתייה חמה|9.9,סכו"ם|9.9,קערות|9.9,מפיות|5.9,מפת שולחן|9.9,קשיות|5.9,#עטיפה ואחסון,נייר כסף|12.9,נייר אפייה|9.9,ניילון נצמד|9.9,שקיות סנדוויץ'|6.9,שקיות אחסון עם סוגר|9.9,קופסאות אחסון|14.9,תבניות אלומיניום|9.9,תבניות אפייה חד"פ|12.9,#בית,נרות שבת|9.9,נרות נשמה|5.9,גפרורים|4.9,מצית|4.9,סוללות AA 4 יח'|17.9,סוללות AAA 4 יח'|17.9,נורות לד|14.9,פחמים למנגל|24.9,#חיות מחמד,אוכל לחתולים 1.5 ק"ג|29.9,שימורי חתולים|5.9,חול לחתולים|24.9,אוכל לכלבים 3 ק"ג|44.9,חטיפים לכלבים|14.9`]
+];
+const P=[];
+CATS.forEach(([k,n,ic,bg,s])=>{let sub='';s.split(',').forEach((x,i)=>{if(x[0]==='#'){sub=x.slice(1);return}const[a,b]=x.split('|');P.push({id:k+'-'+a,c:k,s:sub,n:a,b:+b})})});
+
+const KEY='shoplist-v2';
+let S={q:{},done:{},ov:{},custom:[],view:'cat',cat:'all'};
+function load(d){
+ try{const s=JSON.parse(localStorage.getItem(KEY)||'null');if(s)Object.assign(S,s)}catch(e){}
+ if(d&&d.q)Object.assign(S,d);
+ S.custom.forEach(p=>{if(!P.find(x=>x.id===p.id))P.push(p)});
+}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}}
+
+const $=i=>document.getElementById(i);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fm=v=>'₪'+v.toLocaleString('he-IL',{minimumFractionDigits:2,maximumFractionDigits:2});
+function hash(s){let h=2166136261;for(const c of s)h=Math.imul(h^c.charCodeAt(0),16777619);return((h>>>0)%1000)/500-1}
+function price(p,ch){
+ const o=S.ov[p.id]&&S.ov[p.id][ch.id];
+ if(o>0)return{v:o,mine:true};
+ let v=p.b*ch.f*(1+hash(p.id+ch.id)*0.07);
+ v=Math.max(0.9,Math.floor(v)+0.9);
+ return{v,mine:false};
+}
+const inBasket=()=>P.filter(p=>S.q[p.id]>0);
+function totals(){
+ const items=inBasket();
+ return CH.map(ch=>{let t=0,m=0;items.forEach(p=>{const r=price(p,ch);t+=r.v*S.q[p.id];if(r.mine)m++});return{ch,t,m}}).sort((a,b)=>a.t-b.t);
+}
+
+function head(){
+ const items=inBasket(),n=items.reduce((a,p)=>a+S.q[p.id],0);
+ try{const w=items.length?totals()[0]:null;localStorage.setItem('shoplist-sum',JSON.stringify({left:items.filter(p=>!S.done[p.id]).length,all:items.length,chain:w&&w.ch.n,sum:w&&w.t}))}catch(e){}
+ $('cnt').textContent=n;
+ if(!items.length){$('tagSum').textContent='—';$('tagChain').textContent='הוסף מוצרים';return}
+ const t=totals()[0];$('tagSum').textContent=fm(t.t);$('tagChain').textContent='ב'+t.ch.n;
+}
+function qty(p){
+ const q=S.q[p.id]||0;
+ return q?`<div class="q"><button data-d="-1" data-id="${esc(p.id)}" aria-label="הפחת">−</button><span>${q}</span><button class="add" data-d="1" data-id="${esc(p.id)}" aria-label="הוסף">+</button></div>`
+ :`<div class="q"><button class="add" data-d="1" data-id="${esc(p.id)}" aria-label="הוסף ${esc(p.n)}">+</button></div>`;
+}
+function catalog(){
+ $('cats').innerHTML=[['all','הכל']].concat(CATS.map(c=>[c[0],c[2]+' '+c[1]])).map(([k,n])=>`<button data-cat="${k}" aria-pressed="${S.cat===k}">${n}</button>`).join('');
+ const q=$('q').value.trim();
+ const out=CATS.filter(c=>q||S.cat==='all'||S.cat===c[0]).map(([k,n,ic,bg])=>{
+  const ps=P.filter(p=>p.c===k&&(!q||p.n.includes(q)||(p.s||'').includes(q)));
+  if(!ps.length)return'';
+  const subs=[...new Set(ps.map(p=>p.s||''))];
+  return`<div class="sec"><h2><i style="background:${bg}">${ic}</i>${n}<small class="cn">${ps.length} מוצרים</small></h2>${subs.map(sb=>`${sb?`<h4 class="sub">${esc(sb)}</h4>`:''}<div class="grid">${ps.filter(p=>(p.s||'')===sb).map(p=>`<div class="it${S.q[p.id]?' on':''}"><div class="nm">${esc(p.n)}<small>מ-${fm(Math.min(...CH.map(ch=>price(p,ch).v)))}</small></div>${qty(p)}</div>`).join('')}</div>`).join('')}</div>`;
+ }).join('');
+ $('catalog').innerHTML=out||`<div class="empty"><h3>לא נמצא</h3>אפשר להוסיף אותו עם "מוצר משלי"</div>`;
+}
+function list(){
+ const items=inBasket();
+ if(!items.length){$('list').innerHTML=`<div class="empty"><h3>הסל ריק</h3>עבור לקטלוג והוסף מוצרים עם +</div>`;return}
+ $('list').innerHTML=CATS.map(([k,n,ic])=>{const ps=items.filter(p=>p.c===k);if(!ps.length)return'';
+  return`<div class="sec"><h2 style="font-size:20px">${ic} ${n}</h2>${ps.map(p=>`<div class="row${S.done[p.id]?' done':''}"><input type="checkbox" class="ck" id="ck-${esc(p.id)}" data-ck="${esc(p.id)}" ${S.done[p.id]?'checked':''} aria-label="נקנה: ${esc(p.n)}"><div class="nm">${esc(p.n)}</div><button class="lnk" data-edit="${esc(p.id)}">מחירים</button>${qty(p)}</div>`).join('')}</div>`}).join('');
+}
+function cmp(){
+ const items=inBasket();
+ if(!items.length){$('cmp').innerHTML=`<div class="empty"><h3>אין עדיין מה להשוות</h3>הוסף מוצרים לסל, וכאן תראה איזו רשת זולה יותר על כל הסל</div>`;return}
+ const T=totals(),best=T[0],worst=T[T.length-1],mx=worst.t;
+ const mine=items.filter(p=>S.ov[p.id]&&Object.values(S.ov[p.id]).some(v=>v>0)).length;
+ let h=`<div class="win"><div><h2>הסל שלך הכי זול ב<em>${best.ch.n}</em></h2><p>${fm(best.t)} על ${items.length} מוצרים · לעומת ${fm(worst.t)} ב${worst.ch.n}</p></div><div class="save">חוסך<b>${fm(worst.t-best.t)}</b>${Math.round((worst.t/best.t-1)*100)}% פחות</div></div>`;
+ h+=`<div class="box"><h3>מחיר הסל המלא בכל רשת</h3>${T.map((r,i)=>`<div class="ch"><div class="lb">${r.ch.n}</div><div class="tr"><div class="fl" style="width:${mx>best.t?35+65*(r.t-best.t)/(mx-best.t):100}%;background:${r.ch.c}">${i===0?'הכי זול':'יקר ב-'+fm(r.t-best.t)}</div></div><div class="sm">${fm(r.t)}<span class="df">${r.m?r.m+' מחירים שלך':'משוער'}</span></div></div>`).join('')}
+ <p class="note">${mine?`${mine} מוצרים כבר עם מחירים שעדכנת מהקבלה. `:''}שאר המחירים משוערים לפי סקרי סל מ-2026 (רמי לוי ויוחננוף בדרך כלל הכי זולים, שופרסל, ויקטורי וקרפור יקרים יותר) ולא מחירי מדף של היום. עדכן מהקבלה בכפתור "מחירים" והתוצאה תתדייק.</p></div>`;
+ h+=`<div class="box" style="margin-top:18px"><h3>פירוט לפי מוצר</h3><div class="scroll"><table><thead><tr><th>מוצר</th><th>כמות</th>${CH.map(c=>`<th>${c.n}</th>`).join('')}<th></th></tr></thead><tbody>${items.map(p=>{const pr=CH.map(c=>price(p,c)),m=Math.min(...pr.map(x=>x.v));return`<tr><td>${esc(p.n)}</td><td>${S.q[p.id]}</td>${pr.map(x=>`<td class="${x.v===m?'min':''} ${x.mine?'mine':''}">${fm(x.v*S.q[p.id])}</td>`).join('')}<td><button class="lnk" data-edit="${esc(p.id)}">עדכן</button></td></tr>`}).join('')}</tbody></table></div><p class="note">ירוק = הכי זול למוצר הזה · קו מנוקד = מחיר שהכנסת בעצמך</p></div>`;
+ $('cmp').innerHTML=h;
+}
+function render(){$('pc').textContent=P.length;
+ ['cat','list','cmp'].forEach(v=>{$('v-'+v).hidden=S.view!==v;$('t-'+v).setAttribute('aria-selected',S.view===v)});
+ head();({cat:catalog,list:list,cmp:cmp})[S.view]();save();
+}
+
+function editDlg(id){
+ const p=P.find(x=>x.id===id);
+ $('dform').innerHTML=`<h3>${esc(p.n)}</h3><p class="note">הכנס מחיר ליחידה מהקבלה או מהמדף. שדה ריק = מחיר משוער.</p>${CH.map(c=>`<label for="pv-${c.id}">${c.n}<input id="pv-${c.id}" type="number" inputmode="decimal" step="0.01" min="0" value="${S.ov[id]&&S.ov[id][c.id]||''}" placeholder="${price({...p},{...c,id:c.id}).mine?'':'משוער '+fm(Math.max(0.9,Math.floor(p.b*c.f*(1+hash(p.id+c.id)*0.07))+0.9))}"></label>`).join('')}<div class="acts"><button class="btn p" value="ok" id="pvSave">שמור</button><button class="btn" value="clr" id="pvClr">חזור למשוער</button><button class="btn" value="x">ביטול</button></div>`;
+ $('dform').onsubmit=e=>{
+  const v=e.submitter&&e.submitter.value;
+  if(v==='ok'){S.ov[id]={};CH.forEach(c=>{const x=parseFloat($('pv-'+c.id).value);if(x>0)S.ov[id][c.id]=x})}
+  if(v==='clr')delete S.ov[id];
+  render();
+ };
+ $('dlg').showModal();
+}
+function customDlg(){
+ $('dform').innerHTML=`<h3>מוצר משלי</h3><label for="cn">שם<input id="cn" required placeholder="למשל: חומוס אחלה 700 גר'"></label><label for="cp">מחיר משוער<input id="cp" type="number" inputmode="decimal" step="0.01" min="0" placeholder="₪"></label><label for="cc">מחלקה<select id="cc" style="border:2px solid var(--line);border-radius:12px;padding:10px;font-size:16px;background:var(--bg)">${CATS.map(c=>`<option value="${c[0]}">${c[1]}</option>`).join('')}</select></label><div class="acts"><button class="btn p" value="ok">הוסף לסל</button><button class="btn" value="x" formnovalidate>ביטול</button></div>`;
+ $('dform').onsubmit=e=>{
+  if(e.submitter&&e.submitter.value!=='ok')return;
+  const n=$('cn').value.trim();if(!n)return;
+  const p={id:'u'+Date.now(),c:$('cc').value,n,b:parseFloat($('cp').value)||10};
+  S.custom.push(p);P.push(p);S.q[p.id]=1;render();
+ };
+ $('dlg').showModal();
+}
+
+document.addEventListener('click',e=>{
+ const t=e.target.closest('button,input');if(!t)return;
+ if(t.dataset.v){S.view=t.dataset.v;render();scrollTo({top:0})}
+ else if(t.dataset.d){const id=t.dataset.id;S.q[id]=Math.max(0,(S.q[id]||0)+ +t.dataset.d);if(!S.q[id]){delete S.q[id];delete S.done[id]}render()}
+ else if(t.dataset.cat){S.cat=t.dataset.cat;$('q').value='';render()}
+ else if(t.dataset.edit)editDlg(t.dataset.edit);
+ else if(t.dataset.ck){S.done[t.dataset.ck]=t.checked;render()}
+ else if(t.id==='addCustom')customDlg();
+ else if(t.id==='clearDone'){Object.keys(S.done).forEach(id=>{if(S.done[id])delete S.q[id]});S.done={};render()}
+ else if(t.id==='clearAll'){if(t.dataset.sure){S.q={};S.done={};delete t.dataset.sure;t.textContent='רוקן סל';render()}else{t.dataset.sure=1;t.textContent='בטוח? לחץ שוב'}}
+});
+$('q').addEventListener('input',()=>{if(S.view==='cat')catalog()});
+addEventListener('claude:export',e=>e.detail.setRows('#list',inBasket().map(p=>({'מוצר':p.n,'כמות':S.q[p.id],...Object.fromEntries(CH.map(c=>[c.n,fm(price(p,c).v)]))}))));
+
+function start(d){load(d);
+ render()}
+const h=window.claude&&window.claude.hot;
+if(h){h.snapshot(()=>S);h.ready?h.ready(start):start(h.data||{})}else start({});
+}
+</script>
+<script src="back.js" defer></script>
+</body>
+</html>
